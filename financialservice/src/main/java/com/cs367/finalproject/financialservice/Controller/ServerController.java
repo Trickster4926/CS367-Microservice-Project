@@ -1,6 +1,7 @@
 package com.cs367.finalproject.financialservice.Controller;
 
 import org.springframework.http.HttpStatus;
+import org.springframework.http.HttpStatusCode;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -77,26 +78,39 @@ public class ServerController {
         ArrayList<Integer> saveID = new ArrayList<>();
         ArrayList<Double> savePayment = new ArrayList<>();
         for (payParam item : param) {
+            boolean found = false;
             for (DepartmentFinanceModel stockItem : stockList) {
                 if (stockItem.getId().getPartId() == item.getId()) {
                     Double payRequest = item.getPayRequest();
                     Double stockMaxPaid = stockItem.getMaximumPerPaid();
                     Double stockRemain = stockItem.getAllRemainingBalance();
-                    if (payRequest <= 0 || payRequest > stockMaxPaid || payRequest > stockRemain) {
-                        throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Bad payment request");
+                    if (payRequest <= 0) {
+                        throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+                                "negative payment request value for id: " + item.getId());
+                    }
+                    if (payRequest > stockMaxPaid || payRequest > stockRemain) {
+                        throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+                                "Over-priced Payment request for id: " + item.getId());
                     } else {
                         saveID.add(item.getId());
                         savePayment.add(payRequest);
+                        System.out.println("Found id " + item.getId());
+                        found = true;
                         break;
                     }
                 }
+
+            }
+            if (!found) {
+                throw new ResponseStatusException(HttpStatus.NOT_FOUND , String.format("Not found id: %d", item.getId()));
             }
         }
         for (int i = 0; i < saveID.size(); i++) {
             Optional<DepartmentFinanceModel> updateItem = departmentRepository
                     .findById(new DepartmentFinanceID((Integer) 1, saveID.get(i)));
             if (updateItem.isEmpty()) {
-                throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Error by not found in stock");
+                throw new ResponseStatusException(HttpStatus.NOT_FOUND,
+                        "Error by not found item(ID: " + saveID.get(i) + ") in stock department (ID :1)");
             } else {
                 DepartmentFinanceModel updatedItemGet = updateItem.get();
                 updatedItemGet.setAllRemainingBalance(updatedItemGet.getAllRemainingBalance() - savePayment.get(i));
