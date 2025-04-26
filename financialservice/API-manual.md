@@ -1,5 +1,5 @@
 # API for finance
-GET `http://localhost:8080/api/v1/fin-sv/budget/stock`
+GET `/api/v1/fin-sv/budget/stock`
 ```JSON
 [
     {
@@ -23,7 +23,7 @@ GET `http://localhost:8080/api/v1/fin-sv/budget/stock`
 ]
 ```
 
-POST `http://localhost:8080/api/v1/fin-sv/stock/pay`
+POST `/api/v1/fin-sv/stock/pay`
 
 Body
 ```JSON
