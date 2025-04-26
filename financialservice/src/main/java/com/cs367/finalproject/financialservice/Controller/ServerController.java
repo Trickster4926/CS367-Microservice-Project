@@ -1,7 +1,6 @@
 package com.cs367.finalproject.financialservice.Controller;
 
 import org.springframework.http.HttpStatus;
-import org.springframework.http.HttpStatusCode;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -78,9 +77,6 @@ public class ServerController {
         ArrayList<Integer> saveID = new ArrayList<>();
         ArrayList<Double> savePayment = new ArrayList<>();
         for (payParam item : param) {
-            System.out.println(item.toString());
-        }
-        for (payParam item : param) {
             for (DepartmentFinanceModel stockItem : stockList) {
                 if (stockItem.getId().getPartId() == item.getId()) {
                     Double payRequest = item.getPayRequest();
@@ -95,9 +91,6 @@ public class ServerController {
                     }
                 }
             }
-        }
-        for (int i = 0; i < saveID.size(); i++) {
-            System.out.println(saveID.get(i) + " " + savePayment.get(i));
         }
         for (int i = 0; i < saveID.size(); i++) {
             Optional<DepartmentFinanceModel> updateItem = departmentRepository

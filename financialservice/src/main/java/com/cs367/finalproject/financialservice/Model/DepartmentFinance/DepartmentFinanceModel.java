@@ -1,5 +1,7 @@
 package com.cs367.finalproject.financialservice.Model.DepartmentFinance;
 
+import com.fasterxml.jackson.annotation.JsonUnwrapped;
+
 import jakarta.persistence.EmbeddedId;
 import jakarta.persistence.Entity;
 
@@ -7,6 +9,7 @@ import jakarta.persistence.Entity;
 public class DepartmentFinanceModel {
 
     @EmbeddedId
+    @JsonUnwrapped
     private DepartmentFinanceID id;
     private Double maximumPerPaid;
     private Double allRemainingBalance;
