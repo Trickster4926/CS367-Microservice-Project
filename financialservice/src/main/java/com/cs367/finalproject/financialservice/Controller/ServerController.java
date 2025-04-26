@@ -94,7 +94,6 @@ public class ServerController {
                     } else {
                         saveID.add(item.getId());
                         savePayment.add(payRequest);
-                        System.out.println("Found id " + item.getId());
                         found = true;
                         break;
                     }
