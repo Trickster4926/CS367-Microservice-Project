@@ -106,7 +106,7 @@ const Card = ({ item, id }) => {
     return <>
         <div className="card" >
             <div className="uppercard">
-                <h1>แผนก: {item.departments.departmentName}</h1>
+                <h1>แผนก: {item.departments.departmentName} (Department ID : {item.departments.departmentId})</h1>
 
 
                 <button className="departments-button" onClick={() => { setShowDescription(prev => !prev) }}>
@@ -124,15 +124,15 @@ const Parts = ({ parts }) => <>
     <div className="parts-container">
         <div className="part-flex-items" style={{display:"flex", justifyContent:"flex-start"}}>
             <h2>
-                ภาคส่วน : {partDict[parts.departmentId][parts.partId]}
+                ภาคส่วน : {partDict[parts.departmentId][parts.partId]} (Part ID: {parts.partId})
             </h2>
         </div>
         <div className="part-flex-items" style={{display:"flex", justifyContent:"center"}}>
-            <h3>ยอดเบิกสูงสุดต่อรอบ : {parts.maximumPerPaid} บาท</h3>
+            <h3>ยอดเบิกสูงสุดต่อรอบ : {parts.maximumPerPaid.toLocaleString()} บาท</h3>
         </div>
         <div className="part-flex-items" style={{display:"flex", justifyContent:"flex-end"}}>
 
-            <h3>งบคงเหลือ : {parts.allRemainingBalance} บาท</h3>
+            <h3>งบคงเหลือ : {parts.allRemainingBalance.toLocaleString()} บาท</h3>
         </div>
 
     </div>
