@@ -9,7 +9,5 @@ services:
     ports:
       - "5440:5432" # Expose PostgreSQL on port 5440
     volumes:
-      - db_data:/var/lib/postgresql/data
-    
-volumes:
-  db_data:
+      - ./database:/var/lib/postgresql/data # Mount local directory to container directory
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql # Mount SQL file for initialization
