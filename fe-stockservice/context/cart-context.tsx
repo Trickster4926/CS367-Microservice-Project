@@ -11,11 +11,11 @@ export const budgetsByCategory = {
 }
 
 type CartItem = {
-  id: number
+  currentStock: number
   name: string
   sku: string
-  price: number
-  quantity: number
+  holdingCostPerUnit: number
+  current_stock: number
   unit: string
   category: string
   supplier: string
@@ -44,23 +44,23 @@ export function CartProvider({ children }: { children: ReactNode }) {
     if (!cartTotalByCategory[category]) {
       cartTotalByCategory[category] = 0
     }
-    cartTotalByCategory[category] += item.price * item.quantity
+    cartTotalByCategory[category] += item.holdingCostPerUnit * item.currentStock
   })
 
   // Get item quantity in cart
   const getItemQuantityInCart = (itemId: number) => {
-    const cartItem = cart.find((item) => item.id === itemId)
-    return cartItem ? cartItem.quantity : 0
+    const cartItem = cart.find((item) => item.productId === itemId)
+    return cartItem ? cartItem.currentStock : 0
   }
 
   // แก้ไขฟังก์ชัน addToCart เพื่อแก้บั๊กการเพิ่มสินค้าครั้งแรก
   const addToCart = (item: any) => {
     // Check if item is already in cart
-    const existingItem = cart.find((cartItem) => cartItem.id === item.id)
+    const existingItem = cart.find((cartItem) => cartItem.productId === item.id)
 
     // Calculate new cart total for this category
     const currentCategoryTotal = cartTotalByCategory[item.category] || 0
-    const newItemCost = item.price * (existingItem ? 1 : 1)
+    const newItemCost = item.holdingCostPerUnit * (existingItem ? 1 : 1)
     const newCategoryTotal = currentCategoryTotal + newItemCost
 
     // Check if budget is sufficient for this category
@@ -72,11 +72,11 @@ export function CartProvider({ children }: { children: ReactNode }) {
     if (existingItem) {
       // Update quantity if item exists
       setCart(
-        cart.map((cartItem) => (cartItem.id === item.id ? { ...cartItem, quantity: cartItem.quantity + 1 } : cartItem)),
+        cart.map((cartItem) => (cartItem.productId === item.id ? { ...cartItem, currentStock: cartItem.currentStock + 1 } : cartItem)),
       )
     } else {
       // Add new item to cart with quantity 1
-      setCart([...cart, { ...item, quantity: 1 }])
+      setCart([...cart, { ...item, currentStock: 1 }])
     }
   }
 
@@ -85,7 +85,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
     if (newQuantity < 0) return
 
     // Get the item and its category
-    const item = cart.find((item) => item.id === id)
+    const item = cart.find((item) => item.productId === id)
     if (!item) return
 
     // ถ้าจำนวนเป็น 0 ให้ลบสินค้าออกจากตะกร้า
@@ -98,9 +98,9 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
     // Calculate new total for this category
     const otherItemsTotal = cart
-      .filter((i) => i.id !== id && i.category === category)
-      .reduce((total, i) => total + i.price * i.quantity, 0)
-    const newItemTotal = item.price * newQuantity
+      .filter((i) => i.productId !== id && i.category === category)
+      .reduce((total, i) => total + i.holdingCostPerUnit * i.currentStock, 0)
+    const newItemTotal = item.holdingCostPerUnit * newQuantity
 
     // Check if new total exceeds budget for this category
     if (otherItemsTotal + newItemTotal > budgetsByCategory[category]) {
@@ -108,12 +108,12 @@ export function CartProvider({ children }: { children: ReactNode }) {
       return
     }
 
-    setCart(cart.map((item) => (item.id === id ? { ...item, quantity: newQuantity } : item)))
+    setCart(cart.map((item) => (item.productId === id ? { ...item, currentStock: newQuantity } : item)))
   }
 
   // Remove item from cart
   const removeItem = (id: number) => {
-    setCart(cart.filter((item) => item.id !== id))
+    setCart(cart.filter((item) => item.productId !== id))
   }
 
   // Clear cart

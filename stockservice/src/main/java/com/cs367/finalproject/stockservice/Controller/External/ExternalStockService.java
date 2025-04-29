@@ -1,5 +1,6 @@
 package com.cs367.finalproject.stockservice.Controller.External;
 
+import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.client.RestTemplate;
 
@@ -7,22 +8,29 @@ import com.cs367.finalproject.stockservice.Controller.External.FNServiceRequestM
 import com.cs367.finalproject.stockservice.Controller.External.FNServiceRequestModel.FNStockViewBudget;
 import com.cs367.finalproject.stockservice.Model.ItemPurchase.ItemsPurchaseModel;
 import com.cs367.finalproject.stockservice.Model.ItemPurchase.ItemsPurchaseRepository;
+import com.cs367.finalproject.stockservice.Model.Product.ProductModel;
+import com.cs367.finalproject.stockservice.Model.Product.ProductRepository;
+
+import java.util.List;
 
 import org.springframework.http.HttpEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 
+@CrossOrigin(origins = "http://localhost:3000")
 @RestController
 public class ExternalStockService {
     private final ItemsPurchaseRepository itemsPurchaseRepository;
+    private final ProductRepository productRepository;
 
-    public ExternalStockService(ItemsPurchaseRepository itemsPurchaseRepository) {
+    public ExternalStockService(ItemsPurchaseRepository itemsPurchaseRepository , ProductRepository productRepository) {
         this.itemsPurchaseRepository = itemsPurchaseRepository;
+        this.productRepository = productRepository;
     }
 
     // Using API FN-SV-1
-    @PostMapping("/api/v1/stock-sv/order/process-order")
+    @PostMapping("/api/v1/stock-sv/ex/order/process-order")
     public String processOrder(@RequestBody ItemsPurchaseModel entity) {
         // Step 1 Save the order to the database1
         itemsPurchaseRepository.save(entity);
@@ -44,7 +52,7 @@ public class ExternalStockService {
     }
 
     // Using API FN-SV-2
-    @GetMapping("/api/v1/stock-sv/stock/viewbudget")
+    @GetMapping("/api/v1/stock-sv/ex/stock/viewbudget")
     public FNStockViewBudget viewBudget() {
         // Skeleton to process the budget from external order
         // Step 1 Fetch data from FN-SV
@@ -57,4 +65,8 @@ public class ExternalStockService {
         return response;
     }
 
+    @GetMapping("/api/v1/stock-sv/ex/products/list")
+    public List<ProductModel> getAllProduct() {
+        return productRepository.findAll();
+    }
 }
