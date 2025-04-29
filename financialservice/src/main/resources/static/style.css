@@ -12,7 +12,7 @@ body{
 .card {
     flex: 1 1 15vh;  /* Allow the card to grow and shrink, with a base width of 300px */
     margin: 20px;
-    padding: 20px;
+    padding: 40px;
     border-radius: 10px;
     border: 1px solid #555555;
     background-color: #1a1a1a;

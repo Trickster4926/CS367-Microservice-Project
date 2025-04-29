@@ -5,7 +5,7 @@ const partDict = {
     1: {
         1: "Utility",
         2: "Durable articles",
-        3: "stationery"
+        3: "Stationery"
     },
     4: {
         1: "Electric",
@@ -80,16 +80,16 @@ const App = () => {
     const [list, setList] = React.useState([]);
 
     React.useEffect(() => {
-        const loadData = async () => {
-            return fetch(backEndHttp + '/dom/all')
-                .then(response => response.json())
-                .then(data => {
-                    setList(prev => [...prev, ...data]);
-                })
-                .catch(err => {
-                    setList(prev => [...prev, jsonExample, jsonExample2, jsonExample]);
-                });
-        }
+        const loadData = async () => fetch(backEndHttp + '/dom/all')
+            .then(response => response.json())
+            .then(data => {
+                setList(prev => [...prev, ...data]);
+            })
+            .catch(err => {
+                console.log("Entering Frontend dev only mode");
+                setList(prev => [...prev, jsonExample, jsonExample2, jsonExample]);
+            });
+
         loadData();
     }, [])
 
@@ -101,7 +101,7 @@ const App = () => {
 };
 
 
-const Card = ({ item, id }) => {
+const Card = ({ item }) => {
     let [showDescription, setShowDescription] = React.useState(false);
     return <>
         <div className="card" >
@@ -112,27 +112,33 @@ const Card = ({ item, id }) => {
                 <button className="departments-button" onClick={() => { setShowDescription(prev => !prev) }}>
                     {showDescription ? "ซ่อนรายละเอียด" : "แสดงรายละเอียด"}</button>
             </div>
-            {showDescription && <div className="lowercard">
-                {showDescription && item.departmentParts.map(parts => <Parts parts={parts} />)}
-            </div>}
-            
+            {
+                showDescription &&
+                <div className="lowercard">
+                    {showDescription && item.departmentParts.map(parts => <Parts parts={parts} />)}
+                    <h2>
+                        งบคงเหลือทั้งหมด {item.departmentParts.map(a => a.allRemainingBalance).reduce((a, b) => a + b).toLocaleString()} บาท
+                    </h2>
+                </div>
+            }
+
         </div>
     </>
 }
 
 const Parts = ({ parts }) => <>
     <div className="parts-container">
-        <div className="part-flex-items" style={{display:"flex", justifyContent:"flex-start"}}>
-            <h2>
+        <div className="part-flex-items" style={{ display: "flex", justifyContent: "flex-start" }}>
+            <h3>
                 ภาคส่วน : {partDict[parts.departmentId][parts.partId]} (Part ID: {parts.partId})
-            </h2>
+            </h3>
         </div>
-        <div className="part-flex-items" style={{display:"flex", justifyContent:"center"}}>
-            <h3>ยอดเบิกสูงสุดต่อรอบ : {parts.maximumPerPaid.toLocaleString()} บาท</h3>
+        <div className="part-flex-items" style={{ display: "flex", justifyContent: "center" }}>
+            <h4>ยอดเบิกสูงสุดต่อรอบ : {parts.maximumPerPaid.toLocaleString()} บาท</h4>
         </div>
-        <div className="part-flex-items" style={{display:"flex", justifyContent:"flex-end"}}>
+        <div className="part-flex-items" style={{ display: "flex", justifyContent: "flex-end" }}>
 
-            <h3>งบคงเหลือ : {parts.allRemainingBalance.toLocaleString()} บาท</h3>
+            <h4>งบคงเหลือ : {parts.allRemainingBalance.toLocaleString()} บาท</h4>
         </div>
 
     </div>
