@@ -33,7 +33,7 @@ public class ServerController {
         return repository.findAll();
     }
 
-    @GetMapping("/api/v1/fin-sv/budget/stock")
+    @GetMapping("/api/v1/fin-sv/budget/stock") 
     public List<DepartmentFinanceModel> findStock() {
         List<DepartmentFinanceModel> list = departmentRepository.findByIdDepartmentId(1);
         if (list.isEmpty()) {

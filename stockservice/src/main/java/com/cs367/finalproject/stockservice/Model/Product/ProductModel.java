@@ -12,8 +12,11 @@ public class ProductModel {
     @Id
     private int productId;
     private String name;
-    private double unitPrice;
     private int currentStock;
     private double holdingCostPerUnit;
     private String category;
+    private String unit;
+    private String description;
+    private String supplier;
+    private String sku;
 }

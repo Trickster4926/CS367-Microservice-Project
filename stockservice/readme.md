@@ -1,64 +1,69 @@
+# API Specification
 
+## Endpoints
+**A List Holding cost of all product**
 
-# 📘 Database Schema Summary
+GET `{{baseUrl}}/api/v1/stock-sv/cost`
 
-## 🧾 Customers
-
-เก็บข้อมูลลูกค้า
-ใช้เพื่อบันทึกว่าแต่ละการขาย (Sales) เกิดกับลูกค้าคนใด เพื่อใช้ในการออกใบแจ้งหนี้หรือวิเคราะห์ข้อมูลลูกค้า
-| Field | Type | Description |
-|---------------|-------------|---------------------|
-| customer_id | INT (PK) | รหัสลูกค้า |
-| name | VARCHAR | ชื่อลูกค้า |
-| email | VARCHAR | อีเมลลูกค้า |
-
----
-
-## 📦 Products
-
-เก็บข้อมูลสินค้า
-ใช้เพื่อติดตามรายการสินค้าในระบบ เช่น ราคา คงคลัง และต้นทุนการเก็บรักษา
-| Field | Type | Description |
-| --------------------- | -------- | ------------------------------ |
-| product_id | INT (PK) | รหัสสินค้า |
-| name | VARCHAR | ชื่อสินค้า |
-| unit_price | DECIMAL | ราคาต่อหน่วย |
-| current_stock | INT | จำนวนสินค้าคงเหลือในสต็อก |
-| holding_cost_per_unit | DECIMAL | ต้นทุนการถือครองสินค้าต่อหน่วย |
-
----
-
-## 💸 Sales
-
-บันทึกการขายแต่ละครั้ง
-ทุกครั้งที่ขายของ ระบบจะสร้าง 1 record ในตารางนี้ และลิงก์ไปยังลูกค้า
-| Field | Type | Description |
-| ------------ | -------- | ------------------- |
-| sale_id | INT (PK) | รหัสการขาย |
-| sale_date | DATE | วันที่ขาย |
-| customer_id | INT (FK) | ลูกค้าที่ซื้อสินค้า |
-| total_amount | DECIMAL | ยอดรวมของการขาย |
+**Sample Response**
+```json
+[
+    {
+        "productId": 2,
+        "name": "Pen Blue Ink",
+        "holdingCostPerUnit": 0.3,
+        "category": null
+    },
+    {
+        "productId": 3,
+        "name": "Stapler Mini",
+        "holdingCostPerUnit": 2.0,
+        "category": null
+    },
+    {
+        "productId": 1,
+        "name": "Notebook A5",
+        "holdingCostPerUnit": 1.5,
+        "category": null
+    }
+]
+```
 
 ---
+**B List all products**
 
-## 🧾 SalesItems
+GET `{{baseUrl}}/api/v1/stock-sv/product/list`
 
-รายละเอียดของแต่ละรายการสินค้าในใบขาย
-ตารางนี้คือส่วน “บรรทัดสินค้า” (line item) ว่าการขายแต่ละครั้งขายสินค้าอะไรบ้าง
-| Field | Type | Description |
-| ------------ | -------- | -------------------------- |
-| sale_item_id | INT (PK) | รหัสรายการขาย |
-| sale_id | INT (FK) | อ้างอิงไปยังตาราง Sales |
-| product_id | INT (FK) | อ้างอิงไปยังตาราง Products |
-| quantity | INT | จำนวนที่ขาย |
-| unit_price | DECIMAL | ราคาต่อหน่วยในขณะที่ขาย |
+**Sample Response**
+```json
+[
+    {
+        "productId": 2,
+        "name": "Pen Blue Ink",
+        "quantity": "250"
+    },
+    {
+        "productId": 3,
+        "name": "Stapler Mini",
+        "quantity": "75"
+    },
+    {
+        "productId": 1,
+        "name": "Notebook A5",
+        "quantity": "67"
+    }
+]
+```
 
 ---
+**C Request item By 1**
 
-## 🧾 Invoices
+POST `{{baseUrl}}/api/v1/stock-sv/stock/req-item`
 
-หน้าที่: ใช้ออกใบแจ้งหนี้หลังขาย
-ใช้ลิงก์กับตาราง Sales เพื่อออกใบแจ้งหนี้ให้กับลูกค้า
-| Field | Type | Description |
-| ---------- | -------- | -------------- |
-| invoice_id | INT (PK) | รหัสใบแจ้งหนี้ |
+**Sample Request**
+```json
+{
+    "productid": 1,
+    "quantity": 1
+}
+```

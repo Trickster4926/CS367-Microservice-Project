@@ -2,7 +2,6 @@ package com.cs367.finalproject.financialservice.Model.DepartmentFinance;
 
 import java.io.Serializable;
 
-
 public class DepartmentFinanceID implements Serializable{
     private Integer departmentId;
     private Integer partId;
