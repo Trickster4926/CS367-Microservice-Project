@@ -11,11 +11,11 @@ const partDict = {
         1: "Electric",
         2: "Computer",
     },
-    2:{
+    2: {
         1: "New employee",
         2: "Old employee"
     },
-    3:{
+    3: {
         1: "Online",
         2: "Onsite"
     }
@@ -23,9 +23,9 @@ const partDict = {
 
 const departmentIdDict = {
     1: "Stock",
-    4 : "Engineer",
-    2 : "Human Resourse",
-    3 : "Infomation Technology"
+    4: "Engineer",
+    2: "Human Resourse",
+    3: "Infomation Technology"
 
 }
 
@@ -112,20 +112,29 @@ const Card = ({ item, id }) => {
                 <button className="departments-button" onClick={() => { setShowDescription(prev => !prev) }}>
                     {showDescription ? "ซ่อนรายละเอียด" : "แสดงรายละเอียด"}</button>
             </div>
-            <div className="lowercard">
+            {showDescription && <div className="lowercard">
                 {showDescription && item.departmentParts.map(parts => <Parts parts={parts} />)}
-            </div>
+            </div>}
+            
         </div>
     </>
 }
 
 const Parts = ({ parts }) => <>
     <div className="parts-container">
-        <h2>
-            ภาคส่วน : {partDict[parts.departmentId][parts.partId]}
-        </h2>
-        <h3>ยอดเบิกสูงสุดต่อรอบ : {parts.maximumPerPaid} บาท</h3>
-        <h3>งบคงเหลือ : {parts.allRemainingBalance} บาท</h3>
+        <div className="part-flex-items" style={{display:"flex", justifyContent:"flex-start"}}>
+            <h2>
+                ภาคส่วน : {partDict[parts.departmentId][parts.partId]}
+            </h2>
+        </div>
+        <div className="part-flex-items" style={{display:"flex", justifyContent:"center"}}>
+            <h3>ยอดเบิกสูงสุดต่อรอบ : {parts.maximumPerPaid} บาท</h3>
+        </div>
+        <div className="part-flex-items" style={{display:"flex", justifyContent:"flex-end"}}>
+
+            <h3>งบคงเหลือ : {parts.allRemainingBalance} บาท</h3>
+        </div>
+
     </div>
 </>
 const root = ReactDOM.createRoot(document.getElementById('root'));

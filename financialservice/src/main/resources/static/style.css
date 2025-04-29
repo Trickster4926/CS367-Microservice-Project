@@ -8,7 +8,6 @@ body{
 .flex-container{
     display: flex;
     flex-direction: column;
-    flex-wrap: wrap;
 }
 .card {
     flex: 1 1 15vh;  /* Allow the card to grow and shrink, with a base width of 300px */
@@ -21,7 +20,7 @@ body{
     transition: transform 0.2s ease-in-out;
     display: flex;
     flex-direction: column; /* Make the card content stack vertically */
-    justify-content: space-between;
+    justify-content: flex-start;
     color: white;
   }
   .card .uppercard{
@@ -36,6 +35,7 @@ body{
   .card .lowercard{
     display: flex;
     flex-direction: column;
+    margin-top: 2em;
   }
   
   
@@ -70,4 +70,14 @@ body{
   .departments-button:hover{
     background-color: #006fb9;
   }
+
+  .parts-container{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+  }
+  .parts-container > .part-flex-items{
+    flex: 1 0 33%;
+  }
+
   
