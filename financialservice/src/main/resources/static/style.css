@@ -1,23 +1,43 @@
+body{
+  background-color: #000000;
+  font-family: 'Noto Sans Thai', sans-serif;
+}
+
+
+
 .flex-container{
     display: flex;
     flex-direction: column;
+    flex-wrap: wrap;
 }
 .card {
-    flex: 1 1 300px;  /* Allow the card to grow and shrink, with a base width of 300px */
+    flex: 1 1 15vh;  /* Allow the card to grow and shrink, with a base width of 300px */
     margin: 20px;
     padding: 20px;
     border-radius: 10px;
-    border: 1px solid #ddd;
-    background-color: #fff;
+    border: 1px solid #555555;
+    background-color: #1a1a1a;
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
     transition: transform 0.2s ease-in-out;
     display: flex;
     flex-direction: column; /* Make the card content stack vertically */
+    justify-content: space-between;
+    color: white;
+  }
+  .card .uppercard{
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s ease-in-out;
+    display: flex;
+    flex-shrink: 1;
+    flex-direction: row; /* Make the card content stack vertically */
+    justify-content: space-between;
+    color: white;
+  }
+  .card .lowercard{
+    display: flex;
+    flex-direction: column;
   }
   
-  .card:hover {
-    transform: scale(1.05);
-  }
   
   .card-header {
     font-size: 18px;
@@ -36,5 +56,18 @@
     font-size: 14px;
     color: #888;
     margin-top: 10px;
+  }
+
+  .departments-button{
+    background-color: #007acc;
+    color: white;
+    border: 0;
+    border-radius: 7px;
+    height: 50%;
+    flex: 0 1 100px;
+    align-self: center;
+  }
+  .departments-button:hover{
+    background-color: #006fb9;
   }
   
