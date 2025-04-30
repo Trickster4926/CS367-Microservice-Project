@@ -1,25 +1,5 @@
-const backEndHttp = 'http://localhost:8080';
+const backEndHttp = 'http://localhost:8082';
 
-
-const partDict = {
-    1: {
-        1: "Utility",
-        2: "Durable articles",
-        3: "Stationery"
-    },
-    4: {
-        1: "Electric",
-        2: "Computer",
-    },
-    2: {
-        1: "New employee",
-        2: "Old employee"
-    },
-    3: {
-        1: "Online",
-        2: "Onsite"
-    }
-}
 
 const departmentIdDict = {
     1: "Stock",
@@ -30,7 +10,7 @@ const departmentIdDict = {
 }
 
 const App = () => {
-    const jsonExample = {
+    const jsonExample =  {
         "departments": {
             "departmentId": 1,
             "departmentName": "Stock"
@@ -38,41 +18,53 @@ const App = () => {
         "departmentParts": [
             {
                 "departmentId": 1,
+                "partId": 4,
+                "maximumPerPaid": 150000.0,
+                "allRemainingBalance": 234805.34,
+                "partName": "อุปกรณ์คอมพิวเตอร์"
+            },
+            {
+                "departmentId": 1,
                 "partId": 1,
                 "maximumPerPaid": 45000.0,
-                "allRemainingBalance": 124190.24
+                "allRemainingBalance": 124185.24,
+                "partName": "อุปกรณ์สำนักงาน"
             },
             {
                 "departmentId": 1,
                 "partId": 2,
                 "maximumPerPaid": 70000.0,
-                "allRemainingBalance": 348024.0
+                "allRemainingBalance": 348015.0,
+                "partName": "เครื่องเขียน"
             },
             {
                 "departmentId": 1,
                 "partId": 3,
                 "maximumPerPaid": 50000.0,
-                "allRemainingBalance": 244812.62
+                "allRemainingBalance": 244804.62,
+                "partName": "อุปกรณ์จัดเก็บ"
             }
         ]
     };
-    const jsonExample2 = {
+    const jsonExample2 =  {
         "departments": {
-            "departmentId": 4,
-            "departmentName": "Engineer"
+            "departmentId": 2,
+            "departmentName": "Human Resource"
         },
         "departmentParts": [
             {
-                "departmentId": 4,
+                "departmentId": 2,
                 "partId": 1,
-                "maximumPerPaid": 45000.0,
-                "allRemainingBalance": 124190.24
+                "maximumPerPaid": 90000.0,
+                "allRemainingBalance": 974510.0,
+                "partName": "บริหาร"
             },
             {
-                "departmentId": 4,
+                "departmentId": 2,
                 "partId": 2,
-                "maximumPerPaid": 70000.0,
-                "allRemainingBalance": 348024.0
+                "maximumPerPaid": 80000.0,
+                "allRemainingBalance": 754120.0,
+                "partName": "พนักงาน"
             }
         ]
     };
@@ -84,7 +76,7 @@ const App = () => {
             .then(response => response.json())
             .then(data => {
                 
-                setList(prev => [...prev, ...data , jsonExample]);
+                setList(prev => [...prev, ...data]);
             })
             .catch(err => {
                 console.log("Entering Frontend dev only mode");
@@ -131,7 +123,7 @@ const Parts = ({ parts }) => <>
     <div className="parts-container">
         <div className="part-flex-items" style={{ display: "flex", justifyContent: "flex-start" }}>
             <h3>
-                ภาคส่วน : {partDict[parts.departmentId][parts.partId]} (Part ID: {parts.partId})
+                ภาคส่วน : {parts.partName} (Part ID: {parts.partId})
             </h3>
         </div>
         <div className="part-flex-items" style={{ display: "flex", justifyContent: "center" }}>
