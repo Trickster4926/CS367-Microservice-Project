@@ -83,7 +83,8 @@ const App = () => {
         const loadData = async () => fetch(backEndHttp + '/dom/all')
             .then(response => response.json())
             .then(data => {
-                setList(prev => [...prev, ...data]);
+                
+                setList(prev => [...prev, ...data , jsonExample]);
             })
             .catch(err => {
                 console.log("Entering Frontend dev only mode");

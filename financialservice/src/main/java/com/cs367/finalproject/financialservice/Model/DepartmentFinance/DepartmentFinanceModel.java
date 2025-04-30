@@ -13,11 +13,40 @@ public class DepartmentFinanceModel {
     private DepartmentFinanceID id;
     private Double maximumPerPaid;
     private Double allRemainingBalance;
+    private String partName;
 
     DepartmentFinanceModel(){}
 
     public DepartmentFinanceID getId() {
         return id;
+    }
+
+    public void setId(DepartmentFinanceID id) {
+        this.id = id;
+    }
+
+    public Double getMaximumPerPaid() {
+        return maximumPerPaid;
+    }
+
+    public void setMaximumPerPaid(Double maximumPerPaid) {
+        this.maximumPerPaid = maximumPerPaid;
+    }
+
+    public Double getAllRemainingBalance() {
+        return allRemainingBalance;
+    }
+
+    public void setAllRemainingBalance(Double allRemainingBalance) {
+        this.allRemainingBalance = allRemainingBalance;
+    }
+
+    public String getPartName() {
+        return partName;
+    }
+
+    public void setPartName(String partName) {
+        this.partName = partName;
     }
 
     @Override
@@ -27,19 +56,8 @@ public class DepartmentFinanceModel {
         result = prime * result + ((id == null) ? 0 : id.hashCode());
         result = prime * result + ((maximumPerPaid == null) ? 0 : maximumPerPaid.hashCode());
         result = prime * result + ((allRemainingBalance == null) ? 0 : allRemainingBalance.hashCode());
+        result = prime * result + ((partName == null) ? 0 : partName.hashCode());
         return result;
-    }
-
-    public DepartmentFinanceModel(DepartmentFinanceID id, Double maximumPerPaid, Double allRemainingBalance) {
-        this.id = id;
-        this.maximumPerPaid = maximumPerPaid;
-        this.allRemainingBalance = allRemainingBalance;
-    }
-
-    @Override
-    public String toString() {
-        return "DepartmentFinanceModel [id=" + id + ", maximumPerPaid=" + maximumPerPaid + ", allRemainingBalance="
-                + allRemainingBalance + "]";
     }
 
     @Override
@@ -66,28 +84,23 @@ public class DepartmentFinanceModel {
                 return false;
         } else if (!allRemainingBalance.equals(other.allRemainingBalance))
             return false;
+        if (partName == null) {
+            if (other.partName != null)
+                return false;
+        } else if (!partName.equals(other.partName))
+            return false;
         return true;
     }
 
-    public void setId(DepartmentFinanceID id) {
+    public DepartmentFinanceModel(DepartmentFinanceID id, Double maximumPerPaid, Double allRemainingBalance,
+            String partName) {
         this.id = id;
-    }
-
-    public Double getMaximumPerPaid() {
-        return maximumPerPaid;
-    }
-
-    public void setMaximumPerPaid(Double maximumPerPaid) {
         this.maximumPerPaid = maximumPerPaid;
-    }
-
-    public Double getAllRemainingBalance() {
-        return allRemainingBalance;
-    }
-
-    public void setAllRemainingBalance(Double allRemainingBalance) {
         this.allRemainingBalance = allRemainingBalance;
+        this.partName = partName;
     }
+
+    
     
     
 
