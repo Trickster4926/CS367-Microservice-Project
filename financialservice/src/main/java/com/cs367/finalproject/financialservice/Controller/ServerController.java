@@ -2,6 +2,7 @@ package com.cs367.finalproject.financialservice.Controller;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -33,13 +34,18 @@ public class ServerController {
         return repository.findAll();
     }
 
+<<<<<<< HEAD
     @GetMapping("/api/v1/fin-sv/budget/stock")
     public List<DepartmentFinanceModel> findStock() {
+=======
+    @GetMapping("/api/v1/fin-sv/budget/stock") 
+    public ResponseEntity<?> findStock() {
+>>>>>>> 6852ff29444244e95ccbf82b9d4f7cf76074e6a5
         List<DepartmentFinanceModel> list = departmentRepository.findByIdDepartmentId(1);
         if (list.isEmpty()) {
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Stock department not found");
+            return ResponseEntity.status(404).body("Not found stock Department");
         }
-        return list;
+        return ResponseEntity.ok(list);
     }
 
     public static class payParam {
@@ -73,7 +79,7 @@ public class ServerController {
     }
 
     @PostMapping("/api/v1/fin-sv/stock/pay")
-    public String recievePay(@RequestBody List<payParam> param) {
+    public ResponseEntity<String> recievePay(@RequestBody List<payParam> param) {
         List<DepartmentFinanceModel> stockList = departmentRepository.findByIdDepartmentId(1);
         ArrayList<Integer> saveID = new ArrayList<>();
         ArrayList<Double> savePayment = new ArrayList<>();
@@ -85,12 +91,11 @@ public class ServerController {
                     Double stockMaxPaid = stockItem.getMaximumPerPaid();
                     Double stockRemain = stockItem.getAllRemainingBalance();
                     if (payRequest <= 0) {
-                        throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
-                                "negative payment request value for id: " + item.getId());
+                        return ResponseEntity.badRequest().body( "negative payment request value for id: " + item.getId());
                     }
                     if (payRequest > stockMaxPaid || payRequest > stockRemain) {
-                        throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
-                                "Over-priced Payment request for id: " + item.getId());
+                        return ResponseEntity.badRequest().body( "Over-priced Payment request for id: " + item.getId());
+                    
                     } else {
                         saveID.add(item.getId());
                         savePayment.add(payRequest);
@@ -101,16 +106,20 @@ public class ServerController {
 
             }
             if (!found) {
+<<<<<<< HEAD
                 throw new ResponseStatusException(HttpStatus.NOT_FOUND,
                         String.format("Not found id: %d", item.getId()));
+=======
+                return ResponseEntity.status(404).body(String.format("Not found id : %s", item.getId()));
+>>>>>>> 6852ff29444244e95ccbf82b9d4f7cf76074e6a5
             }
         }
         for (int i = 0; i < saveID.size(); i++) {
             Optional<DepartmentFinanceModel> updateItem = departmentRepository
                     .findById(new DepartmentFinanceID((Integer) 1, saveID.get(i)));
             if (updateItem.isEmpty()) {
-                throw new ResponseStatusException(HttpStatus.NOT_FOUND,
-                        "Error by not found item(ID: " + saveID.get(i) + ") in stock department (ID :1)");
+                return ResponseEntity.status(404).body( "Error by not found item(ID: " + saveID.get(i) + ") in stock department (ID :1)");
+                    
             } else {
                 DepartmentFinanceModel updatedItemGet = updateItem.get();
                 updatedItemGet.setAllRemainingBalance(updatedItemGet.getAllRemainingBalance() - savePayment.get(i));
@@ -118,6 +127,6 @@ public class ServerController {
             }
 
         }
-        return "success";
+        return ResponseEntity.ok().body("Update data success");
     }
 }
