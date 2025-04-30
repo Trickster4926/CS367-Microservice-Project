@@ -4,8 +4,9 @@ import lombok.Data;
 
 @Data
 public class FNStockViewBudget {
-    private String departmentId;
-    private String partId;
+    private int departmentId;
+    private int partId;
     private double maximumPerPaid;
-    private double allRemainingBalancing;
+    private double allRemainingBalance;
+    private String partName;
 }
