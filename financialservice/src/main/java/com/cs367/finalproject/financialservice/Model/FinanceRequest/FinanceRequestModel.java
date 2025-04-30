@@ -11,15 +11,17 @@ import jakarta.persistence.TemporalType;
 import lombok.Data;
 
 @Data
-@Entity(name = "FinanceRequest")
+@Entity(name = "Financerequest")
 public class FinanceRequestModel {
     private @Id @GeneratedValue(strategy = GenerationType.IDENTITY) Integer requestId;
     private Integer departmentId;
 
     @Temporal(TemporalType.TIMESTAMP)
     private Date timeRequest;
+
+    private Double totalRequest;
     
-    FinanceRequestModel(){}
+    public FinanceRequestModel(){}
 
     
 

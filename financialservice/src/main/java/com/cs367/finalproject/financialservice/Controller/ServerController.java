@@ -18,6 +18,7 @@ import com.cs367.finalproject.financialservice.Model.FinanceRequest.FinanceReque
 import com.cs367.finalproject.financialservice.Model.FinanceRequest.FinanceRequestRepository;
 
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 import java.util.Optional;
 
@@ -119,9 +120,12 @@ public class ServerController {
                 //If code go here there should have no error
                 DepartmentFinanceModel updatedItemGet = updateItem.get();
                 updatedItemGet.setAllRemainingBalance(updatedItemGet.getAllRemainingBalance() - savePayment.get(i));
-                
+                FinanceRequestModel log = new FinanceRequestModel();
+                log.setTimeRequest(new Date());
+                log.setDepartmentId(1);
+                log.setTotalRequest(savePayment.get(i));
                 departmentRepository.save(updatedItemGet);
-
+                requestRepository.save(log);
             }
 
         }
