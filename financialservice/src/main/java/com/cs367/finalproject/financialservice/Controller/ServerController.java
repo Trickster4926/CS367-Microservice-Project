@@ -34,13 +34,8 @@ public class ServerController {
         return repository.findAll();
     }
 
-<<<<<<< HEAD
-    @GetMapping("/api/v1/fin-sv/budget/stock")
-    public List<DepartmentFinanceModel> findStock() {
-=======
     @GetMapping("/api/v1/fin-sv/budget/stock") 
     public ResponseEntity<?> findStock() {
->>>>>>> 6852ff29444244e95ccbf82b9d4f7cf76074e6a5
         List<DepartmentFinanceModel> list = departmentRepository.findByIdDepartmentId(1);
         if (list.isEmpty()) {
             return ResponseEntity.status(404).body("Not found stock Department");
@@ -106,12 +101,7 @@ public class ServerController {
 
             }
             if (!found) {
-<<<<<<< HEAD
-                throw new ResponseStatusException(HttpStatus.NOT_FOUND,
-                        String.format("Not found id: %d", item.getId()));
-=======
                 return ResponseEntity.status(404).body(String.format("Not found id : %s", item.getId()));
->>>>>>> 6852ff29444244e95ccbf82b9d4f7cf76074e6a5
             }
         }
         for (int i = 0; i < saveID.size(); i++) {
