@@ -88,7 +88,7 @@ const App = () => {
     </div>
         {loading && <h2 style={{color:"white"}}>Loading...</h2>}
         <div className="flex-container">
-            {list.map((item) => <Card item={item} key={item.departments.departmentId} />)}
+            {list.sort((a,b) => a.departments.departmentId - b.departments.departmentId).map((item) => <Card item={item} key={item.departments.departmentId} />)}
         </div>
     </>
         
@@ -113,7 +113,7 @@ const Card = ({ item }) => {
                 showDescription &&
                 <>
                 <div className="lowercard">
-                    {showDescription && item.departmentParts.map(parts => <Parts parts={parts} />)}
+                    {showDescription && item.departmentParts.sort((a,b) => a.partId - b.partId).map(parts => <Parts parts={parts} />)}
                     <h2>
                         งบคงเหลือทั้งหมด {item.departmentParts.map(a => a.allRemainingBalance).reduce((a, b) => a + b).toLocaleString()} บาท
                     </h2>

@@ -2,7 +2,6 @@ package com.cs367.finalproject.financialservice.Controller;
 
 
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -34,10 +33,6 @@ public class ServerController {
         this.requestRepository = requestRepository;
     }
 
-    // @DeleteMapping("/internal/log/clear")
-    // public void deleteAll(){
-    //     requestRepository.deleteAll();
-    // }
 
     @GetMapping("/api/v1/fin-sv/list")
     public List<FinanceModel> findAll() {

@@ -53,7 +53,11 @@ const Log = () => {
         {loading && <h2 style={{ color: "white" }}>Loading...</h2>}
         <div className="log-container">
             {
-                logList.map(log => <Card log={log} />)
+                logList.sort((a,b)=>{
+                    let timeA = new Date(a.timeRequest);
+                    let timeB = new Date(b.timeRequest);
+                    return timeB - timeA;
+                }).map(log => <Card log={log} />)
             }
         </div>
 
