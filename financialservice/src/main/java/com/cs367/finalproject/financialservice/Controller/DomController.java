@@ -2,7 +2,9 @@ package com.cs367.finalproject.financialservice.Controller;
 
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.client.RestTemplate;
 
+import com.cs367.finalproject.financialservice.Controller.CustomResponseModel.ModelStockHoldingProductListResponse;
 import com.cs367.finalproject.financialservice.Model.DepartmentFinance.DepartmentFinanceModel;
 import com.cs367.finalproject.financialservice.Model.DepartmentFinance.DepartmentFinanceRepository;
 import com.cs367.finalproject.financialservice.Model.Finance.FinanceModel;
@@ -95,7 +97,16 @@ public class DomController {
         }
 
     }
+    @GetMapping("/dom/stockreq")
 
+    public ModelStockHoldingProductListResponse[] getStock(){
+        
+        RestTemplate restTemplate = new RestTemplate();
+        final String URL = "http://localhost:8080/api/v1/stock-sv/stock/product/list";
+        ModelStockHoldingProductListResponse[] response = restTemplate.getForObject(URL, ModelStockHoldingProductListResponse[].class);
+
+        return response;
+    }
     
    
 }
