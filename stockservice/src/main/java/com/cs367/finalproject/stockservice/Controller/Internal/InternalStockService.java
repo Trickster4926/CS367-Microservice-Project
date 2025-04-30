@@ -16,7 +16,6 @@ import com.cs367.finalproject.stockservice.Model.Product.ProductRepository;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.RequestParam;
 
 @RestController
 public class InternalStockService {
