@@ -1,0 +1,23 @@
+services:
+  db:
+    image: postgres:16
+    restart: always
+    environment:
+      POSTGRES_USER: myuser
+      POSTGRES_PASSWORD: mypassword
+      POSTGRES_DB: mydatabase
+    ports:
+      - "5441:5432" # Expose PostgreSQL on port 5441
+    volumes:
+      - ./financialservice/database2:/var/lib/postgresql/data # Mount local directory to container directory
+  db2:
+    image: postgres:16
+    restart: always
+    environment:
+      POSTGRES_USER: myuser
+      POSTGRES_PASSWORD: mypassword
+      POSTGRES_DB: mydatabase
+    ports:
+      - "5440:5432" # Expose PostgreSQL on port 5440
+    volumes:
+      - ./stockservice/database2:/var/lib/postgresql/data # Mount local directory to container directory
