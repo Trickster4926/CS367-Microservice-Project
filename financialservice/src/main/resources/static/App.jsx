@@ -96,10 +96,12 @@ const App = () => {
 
 const Card = ({ item }) => {
     let [showDescription, setShowDescription] = React.useState(false);
+
+    let departmentName = item.departments.departmentName;
     return <>
         <div className="card" >
             <div className="uppercard">
-                <h1>แผนก: {item.departments.departmentName} (Department ID : {item.departments.departmentId})</h1>
+                <h1>แผนก: {departmentName} (Department ID : {item.departments.departmentId})</h1>
 
 
                 <button className="departments-button" onClick={() => { setShowDescription(prev => !prev) }}>
@@ -107,16 +109,27 @@ const Card = ({ item }) => {
             </div>
             {
                 showDescription &&
+                <>
                 <div className="lowercard">
                     {showDescription && item.departmentParts.map(parts => <Parts parts={parts} />)}
                     <h2>
                         งบคงเหลือทั้งหมด {item.departmentParts.map(a => a.allRemainingBalance).reduce((a, b) => a + b).toLocaleString()} บาท
                     </h2>
                 </div>
+                <button className="departments-button" onClick={()=>{handleHomepage(departmentName);}}>เข้าสู่หน้าหลัก {departmentName}</button>
+                </>
             }
 
         </div>
     </>
+}
+const handleHomepage = departmentName => {
+    if(departmentName != "Stock"){
+        window.alert(departmentName + " Not available");
+    }
+    else{
+        window.location.href = './stock.html';
+    }
 }
 
 const Parts = ({ parts }) => <>

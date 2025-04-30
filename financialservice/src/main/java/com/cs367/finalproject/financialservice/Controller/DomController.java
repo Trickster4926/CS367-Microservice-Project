@@ -1,9 +1,14 @@
 package com.cs367.finalproject.financialservice.Controller;
 
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.client.RestTemplate;
+import org.springframework.http.*;
 
+import com.cs367.finalproject.financialservice.Controller.CustomResponseModel.ModelRequestStockItems;
+import com.cs367.finalproject.financialservice.Controller.CustomResponseModel.ModelStockHoldingCostReponse;
 import com.cs367.finalproject.financialservice.Controller.CustomResponseModel.ModelStockHoldingProductListResponse;
 import com.cs367.finalproject.financialservice.Model.DepartmentFinance.DepartmentFinanceModel;
 import com.cs367.finalproject.financialservice.Model.DepartmentFinance.DepartmentFinanceRepository;
@@ -13,6 +18,7 @@ import com.cs367.finalproject.financialservice.Model.Finance.FinanceRepository;
 import lombok.Getter;
 import lombok.Setter;
 
+import java.net.http.HttpHeaders;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -21,34 +27,41 @@ public class DomController {
     private final FinanceRepository repository;
     private final DepartmentFinanceRepository departmentRepository;
 
+    private final String stockBaseURL = "http://localhost:8080";
+
     DomController(FinanceRepository repository, DepartmentFinanceRepository departmentFinanceRepository) {
         this.repository = repository;
         this.departmentRepository = departmentFinanceRepository;
     }
 
     @GetMapping("/dom/all")
-    ArrayList<departmentWithparts> findAll(){
+    ResponseEntity<?> findAll() {
         ArrayList<departmentWithparts> departmentsList = new ArrayList<>();
-        List<FinanceModel> financeModels = repository.findAll();
-        for(FinanceModel financeModel : financeModels){
-            departmentsList.add(new departmentWithparts(financeModel 
-            , departmentRepository.findByIdDepartmentId(financeModel.getDepartmentId())));
+        try {
+            List<FinanceModel> financeModels = repository.findAll();
+            for (FinanceModel financeModel : financeModels) {
+                departmentsList.add(new departmentWithparts(financeModel,
+                        departmentRepository.findByIdDepartmentId(financeModel.getDepartmentId())));
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+            return ResponseEntity.internalServerError().body(e.toString());
         }
-        return departmentsList;
+
+        return ResponseEntity.ok(departmentsList);
     }
-    
-    public static class departmentWithparts{
+
+    public static class departmentWithparts {
         private FinanceModel departments;
         private List<DepartmentFinanceModel> departmentParts;
-        departmentWithparts(){}
 
-        
+        departmentWithparts() {
+        }
+
         public departmentWithparts(FinanceModel departments, List<DepartmentFinanceModel> departmentParts) {
             this.departments = departments;
             this.departmentParts = departmentParts;
         }
-
-        
 
         @Override
         public int hashCode() {
@@ -58,7 +71,6 @@ public class DomController {
             result = prime * result + ((departmentParts == null) ? 0 : departmentParts.hashCode());
             return result;
         }
-
 
         @Override
         public boolean equals(Object obj) {
@@ -82,31 +94,79 @@ public class DomController {
             return true;
         }
 
-
         public FinanceModel getDepartments() {
             return departments;
         }
+
         public void setDepartments(FinanceModel departments) {
             this.departments = departments;
         }
+
         public List<DepartmentFinanceModel> getDepartmentParts() {
             return departmentParts;
         }
+
         public void setDepartmentParts(ArrayList<DepartmentFinanceModel> departmentParts) {
             this.departmentParts = departmentParts;
         }
 
     }
-    @GetMapping("/dom/stockreq")
 
-    public ModelStockHoldingProductListResponse[] getStock(){
-        
+    @GetMapping("/dom/stock/all")
+
+    public ResponseEntity<?> getStock() {
+
         RestTemplate restTemplate = new RestTemplate();
-        final String URL = "http://localhost:8080/api/v1/stock-sv/stock/product/list";
-        ModelStockHoldingProductListResponse[] response = restTemplate.getForObject(URL, ModelStockHoldingProductListResponse[].class);
-
-        return response;
-    }
+        final String URL = stockBaseURL + "/api/v1/stock-sv/stock/product/list";
+        try{
+           ModelStockHoldingProductListResponse[] response = restTemplate.getForObject(URL,
+                ModelStockHoldingProductListResponse[].class); 
+            if(response == null || response.length == 0){
+                return ResponseEntity.status(404).body("Not found stock list");
+            }
+            return ResponseEntity.ok(response);
+        }catch(Exception e){
+            return ResponseEntity.internalServerError().body("Server Error " + e.toString());
+        }
     
-   
+        
+    }
+
+    @GetMapping("/dom/stock/cost")
+
+    public ResponseEntity<?> getCost() {
+        RestTemplate restTemplate = new RestTemplate();
+        final String URL = stockBaseURL + "/api/v1/stock-sv/cost";
+
+        try {
+            ModelStockHoldingCostReponse[] response = restTemplate.getForObject(URL,
+                    ModelStockHoldingCostReponse[].class);
+            if (response == null || response.length == 0) {
+                return ResponseEntity.status(404).body("Not found");
+            }
+            return ResponseEntity.ok(response);
+        } catch (Exception e) {
+            return ResponseEntity.status(500).body(e.toString());
+        }
+
+    }
+
+    @PostMapping("/dom/stock/request")
+
+    public ResponseEntity<String> requestStock(@RequestBody ModelRequestStockItems body) {
+        RestTemplate restTemplate = new RestTemplate();
+        final String URL = stockBaseURL + "/api/v1/stock-sv/stock/req-item";
+
+        HttpEntity<ModelRequestStockItems> request = new HttpEntity<>(body);
+
+        try {
+            String response = restTemplate.postForObject(URL, request, String.class);
+            return ResponseEntity.ok(String.format("request %s succeeded.", response));
+        } catch (Exception e) {
+            return ResponseEntity.status(404)
+                    .body(String.format("Error: Product id %d not found", body.getProductid()));
+        }
+
+    }
+
 }

@@ -14,6 +14,8 @@ import com.cs367.finalproject.financialservice.Model.DepartmentFinance.Departmen
 import com.cs367.finalproject.financialservice.Model.DepartmentFinance.DepartmentFinanceRepository;
 import com.cs367.finalproject.financialservice.Model.Finance.FinanceModel;
 import com.cs367.finalproject.financialservice.Model.Finance.FinanceRepository;
+import com.cs367.finalproject.financialservice.Model.FinanceRequest.FinanceRequestModel;
+import com.cs367.finalproject.financialservice.Model.FinanceRequest.FinanceRequestRepository;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -23,10 +25,12 @@ import java.util.Optional;
 public class ServerController {
     private final FinanceRepository repository;
     private final DepartmentFinanceRepository departmentRepository;
+    private final FinanceRequestRepository requestRepository;
 
-    ServerController(FinanceRepository repository, DepartmentFinanceRepository departmentFinanceRepository) {
+    ServerController(FinanceRepository repository, DepartmentFinanceRepository departmentFinanceRepository, FinanceRequestRepository requestRepository) {
         this.repository = repository;
         this.departmentRepository = departmentFinanceRepository;
+        this.requestRepository = requestRepository;
     }
 
     @GetMapping("/api/v1/fin-sv/list")
@@ -104,6 +108,7 @@ public class ServerController {
                 return ResponseEntity.status(404).body(String.format("Not found id : %s", item.getId()));
             }
         }
+        
         for (int i = 0; i < saveID.size(); i++) {
             Optional<DepartmentFinanceModel> updateItem = departmentRepository
                     .findById(new DepartmentFinanceID((Integer) 1, saveID.get(i)));
@@ -111,9 +116,12 @@ public class ServerController {
                 return ResponseEntity.status(404).body( "Error by not found item(ID: " + saveID.get(i) + ") in stock department (ID :1)");
                     
             } else {
+                //If code go here there should have no error
                 DepartmentFinanceModel updatedItemGet = updateItem.get();
                 updatedItemGet.setAllRemainingBalance(updatedItemGet.getAllRemainingBalance() - savePayment.get(i));
+                
                 departmentRepository.save(updatedItemGet);
+
             }
 
         }
