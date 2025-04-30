@@ -1,13 +1,13 @@
 package com.cs367.finalproject.financialservice.Controller;
 
-import org.springframework.http.HttpStatus;
-import org.springframework.http.HttpStatusCode;
+
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
-import org.springframework.web.server.ResponseStatusException;
+
 
 import com.cs367.finalproject.financialservice.Model.DepartmentFinance.DepartmentFinanceID;
 import com.cs367.finalproject.financialservice.Model.DepartmentFinance.DepartmentFinanceModel;
@@ -33,6 +33,11 @@ public class ServerController {
         this.departmentRepository = departmentFinanceRepository;
         this.requestRepository = requestRepository;
     }
+
+    // @DeleteMapping("/internal/log/clear")
+    // public void deleteAll(){
+    //     requestRepository.deleteAll();
+    // }
 
     @GetMapping("/api/v1/fin-sv/list")
     public List<FinanceModel> findAll() {
@@ -124,6 +129,7 @@ public class ServerController {
                 log.setTimeRequest(new Date());
                 log.setDepartmentId(1);
                 log.setTotalRequest(savePayment.get(i));
+                log.setPartId(saveID.get(i));
                 departmentRepository.save(updatedItemGet);
                 requestRepository.save(log);
             }

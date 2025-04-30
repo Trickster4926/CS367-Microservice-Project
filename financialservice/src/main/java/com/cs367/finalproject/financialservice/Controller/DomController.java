@@ -11,6 +11,7 @@ import com.cs367.finalproject.financialservice.Controller.CustomResponseModel.Mo
 import com.cs367.finalproject.financialservice.Controller.CustomResponseModel.ModelRequestStockItems;
 import com.cs367.finalproject.financialservice.Controller.CustomResponseModel.ModelStockHoldingCostReponse;
 import com.cs367.finalproject.financialservice.Controller.CustomResponseModel.ModelStockHoldingProductListResponse;
+import com.cs367.finalproject.financialservice.Model.DepartmentFinance.DepartmentFinanceID;
 import com.cs367.finalproject.financialservice.Model.DepartmentFinance.DepartmentFinanceModel;
 import com.cs367.finalproject.financialservice.Model.DepartmentFinance.DepartmentFinanceRepository;
 import com.cs367.finalproject.financialservice.Model.Finance.FinanceModel;
@@ -18,10 +19,6 @@ import com.cs367.finalproject.financialservice.Model.Finance.FinanceRepository;
 import com.cs367.finalproject.financialservice.Model.FinanceRequest.FinanceRequestModel;
 import com.cs367.finalproject.financialservice.Model.FinanceRequest.FinanceRequestRepository;
 
-import lombok.Getter;
-import lombok.Setter;
-
-import java.net.http.HttpHeaders;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -33,7 +30,8 @@ public class DomController {
 
     private final String stockBaseURL = "http://localhost:8080";
 
-    DomController(FinanceRepository repository, DepartmentFinanceRepository departmentFinanceRepository, FinanceRequestRepository requestRepository) {
+    DomController(FinanceRepository repository, DepartmentFinanceRepository departmentFinanceRepository,
+            FinanceRequestRepository requestRepository) {
         this.repository = repository;
         this.departmentRepository = departmentFinanceRepository;
         this.requestRepository = requestRepository;
@@ -62,18 +60,20 @@ public class DomController {
             ArrayList<ModelRequestFinanceLog> responses = new ArrayList<>();
             List<FinanceRequestModel> logs = requestRepository.findAll();
             for(FinanceRequestModel log : logs){
-               responses.add(new ModelRequestFinanceLog(repository.findById(log.getDepartmentId()).get().getDepartmentName() , log));
+            FinanceModel model = repository.findById(log.getDepartmentId()).get();
+            String departmentName = model.getDepartmentName();
+            DepartmentFinanceModel department = departmentRepository.findById(new DepartmentFinanceID(log.getDepartmentId(),log.getPartId())).get();
+            String departmentPartName = department.getPartName();
+               responses.add(new ModelRequestFinanceLog(departmentName , departmentPartName , log));
             }
 
             return ResponseEntity.ok(responses);
         }catch(Exception e){
+            e.printStackTrace();
             return ResponseEntity.internalServerError().body("Server Error " + e.toString());
         }
         // return ResponseEntity.ok(requestRepository.findAll());
     }
-
-
-
 
     @GetMapping("/dom/stock/all")
 
@@ -81,18 +81,17 @@ public class DomController {
 
         RestTemplate restTemplate = new RestTemplate();
         final String URL = stockBaseURL + "/api/v1/stock-sv/stock/product/list";
-        try{
-           ModelStockHoldingProductListResponse[] response = restTemplate.getForObject(URL,
-                ModelStockHoldingProductListResponse[].class); 
-            if(response == null || response.length == 0){
+        try {
+            ModelStockHoldingProductListResponse[] response = restTemplate.getForObject(URL,
+                    ModelStockHoldingProductListResponse[].class);
+            if (response == null || response.length == 0) {
                 return ResponseEntity.status(404).body("Not found stock list");
             }
             return ResponseEntity.ok(response);
-        }catch(Exception e){
+        } catch (Exception e) {
             return ResponseEntity.internalServerError().body("Server Error " + e.toString());
         }
-    
-        
+
     }
 
     @GetMapping("/dom/stock/cost")
@@ -131,6 +130,7 @@ public class DomController {
         }
 
     }
+
     public static class departmentWithparts {
         private FinanceModel departments;
         private List<DepartmentFinanceModel> departmentParts;

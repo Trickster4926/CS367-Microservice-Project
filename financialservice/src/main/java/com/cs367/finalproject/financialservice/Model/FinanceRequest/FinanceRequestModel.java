@@ -20,6 +20,7 @@ public class FinanceRequestModel {
     private Date timeRequest;
 
     private Double totalRequest;
+    private Integer partId;
     
     public FinanceRequestModel(){}
 

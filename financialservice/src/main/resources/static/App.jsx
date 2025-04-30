@@ -1,15 +1,9 @@
 const backEndHttp = 'http://localhost:8082';
 
 
-const departmentIdDict = {
-    1: "Stock",
-    4: "Engineer",
-    2: "Human Resourse",
-    3: "Infomation Technology"
-
-}
 
 const App = () => {
+    let [loading,setLoading] = React.useState(true);
     const jsonExample =  {
         "departments": {
             "departmentId": 1,
@@ -77,19 +71,27 @@ const App = () => {
             .then(data => {
                 
                 setList(prev => [...prev, ...data]);
+                setLoading(p=>false);
             })
             .catch(err => {
                 console.log("Entering Frontend dev only mode");
                 setList(prev => [...prev, jsonExample, jsonExample2, jsonExample]);
+                setLoading(p=>false);
             });
 
         loadData();
     }, [])
 
-    return (
+    return (<>
+    <div className="header">
+        <a href="./log.html">ประวัติการเบิกงบ</a>
+    </div>
+        {loading && <h2 style={{color:"white"}}>Loading...</h2>}
         <div className="flex-container">
-            {list.map((item) => <Card item={item} />)}
+            {list.map((item) => <Card item={item} key={item.departments.departmentId} />)}
         </div>
+    </>
+        
     );
 };
 
@@ -116,7 +118,7 @@ const Card = ({ item }) => {
                         งบคงเหลือทั้งหมด {item.departmentParts.map(a => a.allRemainingBalance).reduce((a, b) => a + b).toLocaleString()} บาท
                     </h2>
                 </div>
-                <button className="departments-button" onClick={()=>{handleHomepage(departmentName);}}>เข้าสู่หน้าหลัก {departmentName}</button>
+                <button className="homepage-button" onClick={()=>{handleHomepage(departmentName);}}>เข้าสู่หน้าหลัก {departmentName}</button>
                 </>
             }
 
