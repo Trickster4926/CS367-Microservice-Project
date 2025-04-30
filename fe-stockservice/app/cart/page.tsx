@@ -66,9 +66,30 @@ export default function CartPage() {
     }
 
     // แสดง alert และ console.log ข้อมูล JSON
-    alert(JSON.stringify(requisitionJSON, null, 2))
-    console.log("ข้อมูลใบขอเบิกเงิน:", requisitionJSON)
-
+    // alert(JSON.stringify(requisitionJSON, null, 2))
+    // console.log("ข้อมูลใบขอเบิกเงิน:", requisitionJSON)
+    
+    fetch("http://localhost:8080/api/v1/stock-sv/ex/order/process-order", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(requisitionJSON),
+    })
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error("Failed to process order");
+        }
+        return response.json();
+      })
+      .then((data) => {
+        console.log("Order processed successfully:", data);
+        alert("ใบขอเบิกเงินถูกส่งสำเร็จ");
+      })
+      .catch((error) => {
+        console.error("Error processing order:", error);
+        alert("เกิดข้อผิดพลาดในการส่งใบขอเบิกเงิน");
+      });
     setIsDialogOpen(false)
   }
 

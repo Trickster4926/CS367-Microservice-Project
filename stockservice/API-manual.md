@@ -56,7 +56,7 @@ GET `{{baseUrl}}/api/v1/stock-sv/product/list`
 ```
 
 ---
-**C Request item By 1**
+**C Request item By single element**
 
 POST `{{baseUrl}}/api/v1/stock-sv/stock/req-item`
 
