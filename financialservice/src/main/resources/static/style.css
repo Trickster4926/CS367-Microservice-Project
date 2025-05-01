@@ -1,12 +1,12 @@
-body{
+body {
   background-color: #000000;
   font-family: 'Noto Sans Thai', sans-serif;
   margin: 0;
   color: #ffffff;
 }
 
-.header{
-  padding : 5px 15px 0 0;
+.header {
+  padding: 5px 15px 0 0;
   display: flex;
   flex-direction: row;
   justify-content: end;
@@ -14,124 +14,178 @@ body{
   height: 3em;
 
 }
-.header a{
+
+.header a {
   color: white;
   font-size: 24px;
   text-decoration: underline;
 }
 
-.flex-container{
-    display: flex;
-    flex-direction: column;
+.flex-container {
+  display: flex;
+  flex-direction: column;
 }
+
 .card {
-    flex: 1 1 10vh;  /* Allow the card to grow and shrink, with a base width of 300px */
-    margin: 15px;
-    padding: 30px;
-    border-radius: 10px;
-    border: 1px solid #555555;
-    background-color: #1a1a1a;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-    transition: transform 0.2s ease-in-out;
-    display: flex;
-    flex-direction: column; /* Make the card content stack vertically */
-    justify-content: flex-start;
-    color: white;
-  }
-  .card .uppercard{
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-    transition: transform 0.2s ease-in-out;
-    display: flex;
-    flex-shrink: 1;
-    flex-direction: row; /* Make the card content stack vertically */
-    justify-content: space-between;
-    color: white;
-  }
-  .card .lowercard{
-    display: flex;
-    flex-direction: column;
-    margin-top: 2em;
-  }
-  
-  
-  .card-header {
-    font-size: 18px;
-    font-weight: bold;
-    margin-bottom: 10px;
-  }
-  
-  .card-body {
-    font-size: 16px;
-    color: #555;
-    flex-grow: 1; /* Allow the body to take up remaining space */
-  }
-  
-  .card-footer {
-    text-align: right;
-    font-size: 14px;
-    color: #888;
-    margin-top: 10px;
-  }
-
-  .departments-button{
-    background-color: #007acc;
-    color: white;
-    border: 0;
-    border-radius: 7px;
-    height: 50%;
-    flex: 0 1 100px;
-    align-self: center;
-  }
-  .departments-button:hover{
-    background-color: #006fb9;
-  }
-  .homepage-button{
-    background-color: #007acc;
-    color: white;
-    border: 0;
-    font-size: large;
-    border-radius: 7px;
-    height: 50%;
-    flex: 0 1 3em;
-    align-self: left;
-  }
-  .homepage-button:hover{
-    background-color: #006fb9;
-  }
-
-  .parts-container{
-    display: flex;
-    flex-direction: row;
-    justify-content: space-between;
-  }
-  .parts-container > .part-flex-items{
-    flex: 1 0 33%;
-  }
-
-
-  .log-container{
-    display: flex;
-    flex-direction: column;
-    padding: 40px;
-  }
-.log-card{
-    flex: 1 1 7vh;  /* Allow the card to grow and shrink, with a base width of 300px */
-    margin: 15px;
-    padding: 15px;
-    border-radius: 10px;
-    border: 1px solid #555555;
-    background-color: #1a1a1a;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-    transition: transform 0.2s ease-in-out;
-    display: flex;
-    flex-direction: row; /* Make the card content stack vertically */
-    justify-content: space-between;
-    align-content: center;
-    color: white;
+  flex: 1 1 10vh;
+  /* Allow the card to grow and shrink, with a base width of 300px */
+  margin: 15px;
+  padding: 30px;
+  border-radius: 10px;
+  border: 1px solid #555555;
+  background-color: #1a1a1a;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease-in-out;
+  display: flex;
+  flex-direction: column;
+  /* Make the card content stack vertically */
+  justify-content: flex-start;
+  color: white;
 }
 
-.log-card h1,.log-card h2,.log-card h3{
+.card .uppercard {
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease-in-out;
+  display: flex;
+  flex-shrink: 1;
+  flex-direction: row;
+  /* Make the card content stack vertically */
+  justify-content: space-between;
+  color: white;
+}
+
+.card .lowercard {
+  display: flex;
+  flex-direction: column;
+  margin-top: 2em;
+}
+
+
+.card-header {
+  font-size: 18px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.card-body {
+  font-size: 16px;
+  color: #555;
+  flex-grow: 1;
+  /* Allow the body to take up remaining space */
+}
+
+.card-footer {
+  text-align: right;
+  font-size: 14px;
+  color: #888;
+  margin-top: 10px;
+}
+
+.departments-button {
+  background-color: #007acc;
+  color: white;
+  border: 0;
+  border-radius: 7px;
+  height: 50%;
+  flex: 0 1 100px;
   align-self: center;
 }
 
-  
+.departments-button:hover {
+  background-color: #006fb9;
+}
+
+.homepage-button {
+  background-color: #007acc;
+  color: white;
+  border: 0;
+  font-size: large;
+  border-radius: 7px;
+  height: 50%;
+  flex: 0 1 3em;
+  align-self: left;
+}
+
+.homepage-button:hover {
+  background-color: #006fb9;
+}
+
+.parts-container {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+}
+
+.parts-container>.part-flex-items {
+  flex: 1 0 33%;
+}
+
+
+.log-container {
+  display: flex;
+  flex-direction: column;
+  padding: 40px;
+}
+
+.log-card {
+  flex: 1 1 7vh;
+  /* Allow the card to grow and shrink, with a base width of 300px */
+  margin: 15px;
+  padding: 15px;
+  border-radius: 10px;
+  border: 1px solid #555555;
+  background-color: #1a1a1a;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease-in-out;
+  display: flex;
+  flex-direction: row;
+  /* Make the card content stack vertically */
+  justify-content: space-between;
+  align-content: center;
+  color: white;
+}
+
+.log-card h1,
+.log-card h2,
+.log-card h3 {
+  align-self: center;
+}
+
+.stock-container {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  margin: 15px;
+}
+
+.stock-card {
+  flex: 0 1 25vw;
+  margin: 15px;
+  padding: 15px;
+  border-radius: 10px;
+  border: 1px solid #555555;
+  background-color: #1a1a1a;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease-in-out;
+  display: flex;
+  flex-direction: column;
+  /* Make the card content stack vertically */
+  justify-content: space-between;
+  align-content: center;
+  color: white;
+}
+
+.bottom-stock-card {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+}
+
+.amount-container {
+  width: 50%;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}

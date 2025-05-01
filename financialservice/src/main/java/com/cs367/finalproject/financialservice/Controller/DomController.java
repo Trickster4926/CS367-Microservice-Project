@@ -4,6 +4,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.client.RestTemplate;
 import org.springframework.http.*;
 
@@ -124,9 +125,15 @@ public class DomController {
         try {
             String response = restTemplate.postForObject(URL, request, String.class);
             return ResponseEntity.ok(String.format("request %s succeeded.", response));
-        } catch (Exception e) {
+        } 
+        catch(HttpClientErrorException.NotFound e){
             return ResponseEntity.status(404)
-                    .body(String.format("Error: Product id %d not found", body.getProductid()));
+                    .body(e.getResponseBodyAsString());
+        }
+        catch (Exception e) {
+            e.printStackTrace();
+            return ResponseEntity.internalServerError().body(String.format("Error: Server Error " + e.toString()));
+            
         }
 
     }

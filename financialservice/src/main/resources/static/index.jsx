@@ -84,7 +84,7 @@ const App = () => {
 
     return (<>
     <div className="header">
-        <a href="./log.html">ประวัติการเบิกงบ</a>
+        <a href="log.html">ประวัติการเบิกงบ</a>
     </div>
         {loading && <h2 style={{color:"white"}}>Loading...</h2>}
         <div className="flex-container">
