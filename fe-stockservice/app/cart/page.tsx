@@ -1,15 +1,38 @@
-"use client"
+"use client";
 
-import Link from "next/link"
-import { useState } from "react"
-import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { ArrowLeft, Package, Trash, Plus, Minus, FileText, ShoppingCart, List } from "lucide-react"
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
-import { Input } from "@/components/ui/input"
-import { Textarea } from "@/components/ui/textarea"
-import { Label } from "@/components/ui/label"
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+import Link from "next/link";
+import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  ArrowLeft,
+  Package,
+  Trash,
+  Plus,
+  Minus,
+  FileText,
+  ShoppingCart,
+  List,
+} from "lucide-react";
+import axios from "axios";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Label } from "@/components/ui/label";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import {
   Dialog,
   DialogContent,
@@ -17,45 +40,48 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from "@/components/ui/dialog"
-import { useCart, budgetsByCategory } from "@/context/cart-context"
+} from "@/components/ui/dialog";
+import { useCart, budgetsByCategory } from "@/context/cart-context";
 
 export default function CartPage() {
   // Use cart context
-  const { cart, updateQuantity, removeItem, cartTotalByCategory } = useCart()
+  const { cart, updateQuantity, removeItem, cartTotalByCategory } = useCart();
 
   // State for requisition dialog
-  const [isDialogOpen, setIsDialogOpen] = useState(false)
+  const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [requisitionData, setRequisitionData] = useState({
     department: "แผนกจัดซื้อ",
     requestedBy: "",
     reason: "",
     urgency: "normal",
-  })
+  });
 
   // Calculate total cart value
-  const cartTotal = cart.reduce((total, item) => total + item.holdingCostPerUnit * item.currentStock, 0)
+  const cartTotal = cart.reduce(
+    (total, item) => total + item.holdingCostPerUnit * item.currentStock,
+    0
+  );
 
   // Handle requisition form input change
   const handleInputChange = (e) => {
-    const { name, value } = e.target
+    const { name, value } = e.target;
     setRequisitionData({
       ...requisitionData,
       [name]: value,
-    })
-  }
+    });
+  };
 
   // Handle select change
   const handleSelectChange = (name, value) => {
     setRequisitionData({
       ...requisitionData,
       [name]: value,
-    })
-  }
+    });
+  };
 
   // Handle requisition submission
   // แก้ไขฟังก์ชัน handleSubmitRequisition เพื่อแสดง alert และ console.log ข้อมูล JSON
-  const handleSubmitRequisition = () => {
+  const handleSubmitRequisition = async () => {
     // สร้างข้อมูล JSON สำหรับใบขอเบิกเงิน
     const requisitionJSON = {
       requisitionData,
@@ -63,44 +89,40 @@ export default function CartPage() {
       totalAmount: cartTotal,
       categoryTotals: cartTotalByCategory,
       date: new Date().toISOString(),
-    }
+    };
 
     // แสดง alert และ console.log ข้อมูล JSON
-    // alert(JSON.stringify(requisitionJSON, null, 2))
-    // console.log("ข้อมูลใบขอเบิกเงิน:", requisitionJSON)
-    
-    fetch("http://localhost:8080/api/v1/stock-sv/ex/order/process-order", {
-      method: "POST",
-      headers: {
+    console.log("ข้อมูลใบขอเบิกเงิน:", requisitionJSON);
+
+    try {
+      const response = await axios.post(
+      "http://localhost:8080/api/v1/stock-sv/ex/order/process-order",
+      requisitionJSON,
+      {
+        headers: {
         "Content-Type": "application/json",
-      },
-      body: JSON.stringify(requisitionJSON),
-    })
-      .then((response) => {
-        if (!response.ok) {
-          throw new Error("Failed to process order");
-        }
-        return response.json();
-      })
-      .then((data) => {
-        console.log("Order processed successfully:", data);
-        alert("ใบขอเบิกเงินถูกส่งสำเร็จ");
-      })
-      .catch((error) => {
-        console.error("Error processing order:", error);
-        alert("เกิดข้อผิดพลาดในการส่งใบขอเบิกเงิน");
-      });
-    setIsDialogOpen(false)
-  }
+        },
+      }
+      );
+
+      console.log("Order processed successfully:", response.data);
+      alert("ใบขอเบิกเงินถูกส่งเรียบร้อยแล้ว");
+      setIsDialogOpen(false);
+    } catch (error) {
+      console.error("Error processing order:", error);
+      alert("เกิดข้อผิดพลาดในการส่งใบขอเบิกเงิน");
+    }
+    setIsDialogOpen(false);
+  };
 
   // Group items by category
-  const itemsByCategory = {}
+  const itemsByCategory = {};
   cart.forEach((item) => {
     if (!itemsByCategory[item.category]) {
-      itemsByCategory[item.category] = []
+      itemsByCategory[item.category] = [];
     }
-    itemsByCategory[item.category].push(item)
-  })
+    itemsByCategory[item.category].push(item);
+  });
 
   // Get category color class
   const getCategoryColorClass = (category) => {
@@ -109,9 +131,9 @@ export default function CartPage() {
       เครื่องเขียน: "bg-green-100 text-green-800 border-green-200",
       อุปกรณ์จัดเก็บ: "bg-amber-100 text-amber-800 border-amber-200",
       อุปกรณ์คอมพิวเตอร์: "bg-purple-100 text-purple-800 border-purple-200",
-    }
-    return colorMap[category] || "bg-gray-100 text-gray-800 border-gray-200"
-  }
+    };
+    return colorMap[category] || "bg-gray-100 text-gray-800 border-gray-200";
+  };
 
   return (
     <div className="flex min-h-screen flex-col">
@@ -119,7 +141,9 @@ export default function CartPage() {
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
             <Package className="h-6 w-6" />
-            <h1 className="text-lg font-semibold">ระบบจัดซื้อ | Purchasing System</h1>
+            <h1 className="text-lg font-semibold">
+              ระบบจัดซื้อ | Purchasing System
+            </h1>
           </div>
           <div className="flex items-center gap-4">
             <Link href="/cart">
@@ -152,17 +176,36 @@ export default function CartPage() {
               {/* Budget summary by category */}
               <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
                 {Object.keys(budgetsByCategory).map((category) => (
-                  <Card key={category} className={`border-l-4 ${getCategoryColorClass(category).split(" ")[2]}`}>
+                  <Card
+                    key={category}
+                    className={`border-l-4 ${
+                      getCategoryColorClass(category).split(" ")[2]
+                    }`}
+                  >
                     <CardHeader className="pb-2">
-                      <CardTitle className="text-sm font-medium">{category}</CardTitle>
+                      <CardTitle className="text-sm font-medium">
+                        {category}
+                      </CardTitle>
                     </CardHeader>
                     <CardContent>
                       <div className="text-2xl font-bold text-green-600">
-                        ฿{(budgetsByCategory[category] - (cartTotalByCategory[category] || 0)).toLocaleString()}
+                        ฿
+                        {(
+                          budgetsByCategory[category] -
+                          (cartTotalByCategory[category] || 0)
+                        ).toLocaleString()}
                       </div>
                       <div className="flex justify-between text-xs text-muted-foreground mt-1">
-                        <span>งบประมาณ: ฿{budgetsByCategory[category].toLocaleString()}</span>
-                        <span>ในตะกร้า: ฿{(cartTotalByCategory[category] || 0).toLocaleString()}</span>
+                        <span>
+                          งบประมาณ: ฿
+                          {budgetsByCategory[category].toLocaleString()}
+                        </span>
+                        <span>
+                          ในตะกร้า: ฿
+                          {(
+                            cartTotalByCategory[category] || 0
+                          ).toLocaleString()}
+                        </span>
                       </div>
                     </CardContent>
                   </Card>
@@ -171,7 +214,12 @@ export default function CartPage() {
 
               {/* Cart items by category */}
               {Object.keys(itemsByCategory).map((category) => (
-                <Card key={category} className={`border-l-4 ${getCategoryColorClass(category).split(" ")[2]}`}>
+                <Card
+                  key={category}
+                  className={`border-l-4 ${
+                    getCategoryColorClass(category).split(" ")[2]
+                  }`}
+                >
                   <CardHeader>
                     <CardTitle>{category}</CardTitle>
                   </CardHeader>
@@ -191,27 +239,44 @@ export default function CartPage() {
                           <TableRow key={item.productId}>
                             <TableCell>
                               <div className="font-medium">{item.name}</div>
-                              <div className="text-xs text-muted-foreground">{item.sku}</div>
+                              <div className="text-xs text-muted-foreground">
+                                {item.sku}
+                              </div>
                             </TableCell>
-                            <TableCell>฿{item.holdingCostPerUnit.toLocaleString()}</TableCell>
+                            <TableCell>
+                              ฿{item.holdingCostPerUnit.toLocaleString()}
+                            </TableCell>
                             <TableCell>
                               <div className="flex items-center gap-2">
                                 <Button
                                   variant="outline"
                                   size="icon"
                                   className="h-8 w-8"
-                                  onClick={() => updateQuantity(item.productId, item.currentStock - 1)}
+                                  onClick={() =>
+                                    updateQuantity(
+                                      item.productId,
+                                      item.currentStock - 1
+                                    )
+                                  }
                                 >
                                   <Minus className="h-4 w-4" />
                                 </Button>
-                                <span className="w-12 text-center">{item.currentStock}</span>
+                                <span className="w-12 text-center">
+                                  {item.currentStock}
+                                </span>
                                 <Button
                                   variant="outline"
                                   size="icon"
                                   className="h-8 w-8"
-                                  onClick={() => updateQuantity(item.productId, item.currentStock + 1)}
+                                  onClick={() =>
+                                    updateQuantity(
+                                      item.productId,
+                                      item.currentStock + 1
+                                    )
+                                  }
                                   disabled={
-                                    (cartTotalByCategory[item.category] || 0) + item.holdingCostPerUnit >
+                                    (cartTotalByCategory[item.category] || 0) +
+                                      item.holdingCostPerUnit >
                                     budgetsByCategory[item.category]
                                   }
                                 >
@@ -219,19 +284,33 @@ export default function CartPage() {
                                 </Button>
                               </div>
                             </TableCell>
-                            <TableCell>฿{(item.holdingCostPerUnit * item.currentStock).toLocaleString()}</TableCell>
                             <TableCell>
-                              <Button variant="ghost" size="icon" onClick={() => removeItem(item.productId)}>
+                              ฿
+                              {(
+                                item.holdingCostPerUnit * item.currentStock
+                              ).toLocaleString()}
+                            </TableCell>
+                            <TableCell>
+                              <Button
+                                variant="ghost"
+                                size="icon"
+                                onClick={() => removeItem(item.productId)}
+                              >
                                 <Trash className="h-4 w-4" />
                               </Button>
                             </TableCell>
                           </TableRow>
                         ))}
                         <TableRow>
-                          <TableCell colSpan={3} className="text-right font-medium">
+                          <TableCell
+                            colSpan={3}
+                            className="text-right font-medium"
+                          >
                             รวมหมวดหมู่ {category}
                           </TableCell>
-                          <TableCell className="font-bold">฿{cartTotalByCategory[category].toLocaleString()}</TableCell>
+                          <TableCell className="font-bold">
+                            ฿{cartTotalByCategory[category].toLocaleString()}
+                          </TableCell>
                           <TableCell></TableCell>
                         </TableRow>
                       </TableBody>
@@ -252,7 +331,13 @@ export default function CartPage() {
                     </div>
                     <div className="flex justify-between">
                       <span>จำนวนสินค้าทั้งหมด</span>
-                      <span>{cart.reduce((total, item) => total + item.currentStock, 0)} ชิ้น</span>
+                      <span>
+                        {cart.reduce(
+                          (total, item) => total + item.currentStock,
+                          0
+                        )}{" "}
+                        ชิ้น
+                      </span>
                     </div>
                     <div className="flex justify-between font-bold text-lg">
                       <span>ยอดรวมทั้งสิ้น</span>
@@ -261,18 +346,31 @@ export default function CartPage() {
 
                     {/* Budget summary by category */}
                     <div className="border-t pt-4 mt-2">
-                      <h4 className="font-medium mb-2">งบประมาณคงเหลือแยกตามหมวดหมู่</h4>
+                      <h4 className="font-medium mb-2">
+                        งบประมาณคงเหลือแยกตามหมวดหมู่
+                      </h4>
                       {Object.keys(budgetsByCategory).map((category) => (
-                        <div key={category} className="flex justify-between text-sm">
+                        <div
+                          key={category}
+                          className="flex justify-between text-sm"
+                        >
                           <span>{category}</span>
                           <span className="text-green-600">
-                            ฿{(budgetsByCategory[category] - (cartTotalByCategory[category] || 0)).toLocaleString()}
+                            ฿
+                            {(
+                              budgetsByCategory[category] -
+                              (cartTotalByCategory[category] || 0)
+                            ).toLocaleString()}
                           </span>
                         </div>
                       ))}
                     </div>
 
-                    <Button className="mt-4" onClick={() => setIsDialogOpen(true)} disabled={cart.length === 0}>
+                    <Button
+                      className="mt-4"
+                      onClick={() => setIsDialogOpen(true)}
+                      disabled={cart.length === 0}
+                    >
                       <FileText className="mr-2 h-4 w-4" />
                       สร้างใบขอเบิกเงิน
                     </Button>
@@ -285,8 +383,13 @@ export default function CartPage() {
                   </CardHeader>
                   <CardContent>
                     <div className="grid gap-4">
-                      {Array.from(new Set(cart.map((item) => item.supplier))).map((supplier, index) => (
-                        <div key={index} className="border-b pb-2 last:border-0">
+                      {Array.from(
+                        new Set(cart.map((item) => item.supplier))
+                      ).map((supplier, index) => (
+                        <div
+                          key={index}
+                          className="border-b pb-2 last:border-0"
+                        >
                           <div className="font-medium">{supplier}</div>
                           <div className="text-sm text-muted-foreground">
                             รายการ:{" "}
@@ -305,8 +408,12 @@ export default function CartPage() {
           ) : (
             <div className="flex flex-col items-center justify-center py-12">
               <div className="text-center">
-                <h2 className="text-xl font-semibold mb-2">ไม่มีสินค้าในตะกร้า</h2>
-                <p className="text-muted-foreground mb-6">กรุณาเลือกสินค้าที่ต้องการจัดซื้อ</p>
+                <h2 className="text-xl font-semibold mb-2">
+                  ไม่มีสินค้าในตะกร้า
+                </h2>
+                <p className="text-muted-foreground mb-6">
+                  กรุณาเลือกสินค้าที่ต้องการจัดซื้อ
+                </p>
                 <Link href="/">
                   <Button>เลือกสินค้า</Button>
                 </Link>
@@ -321,7 +428,9 @@ export default function CartPage() {
         <DialogContent className="max-w-md">
           <DialogHeader>
             <DialogTitle>สร้างใบขอเบิกเงิน</DialogTitle>
-            <DialogDescription>กรุณากรอกข้อมูลเพื่อสร้างใบขอเบิกเงิน</DialogDescription>
+            <DialogDescription>
+              กรุณากรอกข้อมูลเพื่อสร้างใบขอเบิกเงิน
+            </DialogDescription>
           </DialogHeader>
           <div className="grid gap-4 py-4">
             <div className="grid gap-2">
@@ -355,7 +464,10 @@ export default function CartPage() {
             </div>
             <div className="grid gap-2">
               <Label htmlFor="urgency">ความเร่งด่วน</Label>
-              <Select value={requisitionData.urgency} onValueChange={(value) => handleSelectChange("urgency", value)}>
+              <Select
+                value={requisitionData.urgency}
+                onValueChange={(value) => handleSelectChange("urgency", value)}
+              >
                 <SelectTrigger id="urgency">
                   <SelectValue placeholder="เลือกความเร่งด่วน" />
                 </SelectTrigger>
@@ -369,7 +481,9 @@ export default function CartPage() {
             </div>
             <div className="grid gap-2">
               <Label>ยอดรวมทั้งสิ้น</Label>
-              <div className="font-bold text-lg">฿{cartTotal.toLocaleString()}</div>
+              <div className="font-bold text-lg">
+                ฿{cartTotal.toLocaleString()}
+              </div>
             </div>
           </div>
           <DialogFooter>
@@ -381,5 +495,5 @@ export default function CartPage() {
         </DialogContent>
       </Dialog>
     </div>
-  )
+  );
 }

@@ -16,6 +16,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import org.springframework.http.HttpEntity;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -31,24 +32,6 @@ public class ExternalStockService {
         this.productRepository = productRepository;
     }
 
-    private static int convertCategoriesToCID(String category) {
-        // Implement the logic to convert category to CID
-        // For example, you can use a switch statement or a map to map categories to
-        // CIDs
-        switch (category) {
-            case "อุปกรณ์สำนักงาน":
-                return 1;
-            case "เครื่องเขียน":
-                return 2;
-            case "อุปกรณ์จัดเก็บ":
-                return 3;
-            case "อุปกรณ์คอมพิวเตอร์":
-                return 4;
-            default:
-                return 0; // Default CID for unknown categories
-        }
-    }
-
     // Using API FN-SV-1
     @PostMapping("/api/v1/stock-sv/ex/order/process-order")
     public String processOrder(@RequestBody STReqBuy itemsRequestModel) {
@@ -62,7 +45,7 @@ public class ExternalStockService {
         }
 
         // Step 2 Create index list for categories
-        String[] categories = {"", "อุปกรณ์สำนักงาน", "เครื่องเขียน", "อุปกรณ์จัดเก็บ", "อุปกรณ์คอมพิวเตอร์" };
+        String[] categories = { "", "อุปกรณ์สำนักงาน", "เครื่องเขียน", "อุปกรณ์จัดเก็บ", "อุปกรณ์คอมพิวเตอร์" };
 
         // Step 2.1 Req budget from FN-SV
         RestTemplate restTemplate = new RestTemplate();
@@ -83,9 +66,9 @@ public class ExternalStockService {
 
         HttpEntity<List<FNStockReqPay>> request = new HttpEntity<>(fnStockReqPayList);
 
-        String response = restTemplate.postForObject(URL, request, String.class);
-        if (response == null || !response.equals("success")) {
-            return "Failed to process order " + response;
+        ResponseEntity<String> responseEntity = restTemplate.postForEntity(URL, request, String.class);
+        if (responseEntity.getStatusCode().value() != 200) {
+            return "Failed to process order ";
         }
         // // Skeleton to process the budget of order
         return "Order processed successfully";
@@ -98,14 +81,22 @@ public class ExternalStockService {
         RestTemplate restTemplate = new RestTemplate();
         final String URL = "http://localhost:8082/api/v1/fin-sv/budget/stock";
 
-        FNStockViewBudget[] response = restTemplate.getForObject(URL, FNStockViewBudget[].class);
+        ResponseEntity<FNStockViewBudget[]> responseEntity = restTemplate.getForEntity(URL, FNStockViewBudget[].class);
+        if (responseEntity.getStatusCode().value() != 200) {
+            throw new RuntimeException("Failed to fetch budget data");
+        }
+        FNStockViewBudget[] response = responseEntity.getBody();
 
         // Step 2 return the data to the client
         return response;
     }
 
     @GetMapping("/api/v1/stock-sv/ex/products/list")
-    public List<ProductModel> getAllProduct() {
-        return productRepository.findAll();
+    public ResponseEntity<?> getAllProduct() {
+        List<ProductModel> products = productRepository.findAll();
+        if (products.isEmpty()) {
+            return ResponseEntity.status(404).body("No products found");
+        }
+        return ResponseEntity.ok(products);
     }
 }
