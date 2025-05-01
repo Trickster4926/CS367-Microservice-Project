@@ -50,9 +50,11 @@ const Stock = () => {
 
     return <>
         <div className="header">
+            <a href="./stockTable.html" style={{marginRight:"1em"}}>ตรวจสอบต้นทุน</a>
+            
             <a href="./index.html">กลับหน้าหลัก</a>
         </div>
-        <h1 style={{ color: 'white', margin: "15px" }}>บริการระบบคงคลัง</h1>
+        <h1 style={{ color: 'white', margin: "15px" }}>บริการระบบคงคลัง(Stock)</h1>
         {loading && <h1>Loading...</h1>}
         <div className="stock-container">
             {stockList.sort((a, b) => a.productId - b.productId).map(item => <Card item={item} key={item.productId} />)}
