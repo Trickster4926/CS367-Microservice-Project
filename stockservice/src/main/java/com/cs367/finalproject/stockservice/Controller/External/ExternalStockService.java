@@ -53,13 +53,13 @@ public class ExternalStockService {
     @PostMapping("/api/v1/stock-sv/ex/order/process-order")
     public String processOrder(@RequestBody STReqBuy itemsRequestModel) {
         // Step 1 Save the order to the database1
-        // for (STReqBuy.Item item : itemsRequestModel.getItems()) {
-        //     ItemsPurchaseModel entity = new ItemsPurchaseModel();
-        //     entity.setName(item.getName());
-        //     entity.setQuantity(item.getCurrentStock()); // actually is quantity request to buy
-        //     entity.setProductId(item.getProductId());
-        //     itemsPurchaseRepository.save(entity);
-        // }
+        for (STReqBuy.Item item : itemsRequestModel.getItems()) {
+            ItemsPurchaseModel entity = new ItemsPurchaseModel();
+            entity.setName(item.getName());
+            entity.setQuantity(item.getCurrentStock()); // actually is quantity request to buy
+            entity.setProductId(item.getProductId());
+            itemsPurchaseRepository.save(entity);
+        }
 
         // Step 2 Create index list for categories
         String[] categories = {"", "อุปกรณ์สำนักงาน", "เครื่องเขียน", "อุปกรณ์จัดเก็บ", "อุปกรณ์คอมพิวเตอร์" };
