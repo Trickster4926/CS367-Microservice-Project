@@ -40,7 +40,7 @@ export default function Home() {
 
   // State for inventory items
   const [items, setItems] = useState([]);
-  console.log(items);
+  
 
   // Use cart context
   const {
@@ -49,6 +49,7 @@ export default function Home() {
     updateQuantity,
     cartTotalByCategory,
     getItemQuantityInCart,
+    fetchBudgetsByCategory,
   } = useCart();
 
   // Get unique categories
@@ -131,7 +132,7 @@ export default function Home() {
                     ).toLocaleString()}
                   </div>
                   <div className="flex justify-between text-xs text-muted-foreground mt-1">
-                    <span>
+                    <span >
                       งบประมาณ: ฿{budgetsByCategory[category].toLocaleString()}
                     </span>
                     <span>

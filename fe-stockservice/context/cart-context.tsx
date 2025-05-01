@@ -1,13 +1,13 @@
 "use client"
 
 import { createContext, useContext, useState, type ReactNode } from "react"
-
-// Budget data by category
-export const budgetsByCategory = {
-  อุปกรณ์สำนักงาน: 30000,
-  เครื่องเขียน: 15000,
-  อุปกรณ์จัดเก็บ: 10000,
-  อุปกรณ์คอมพิวเตอร์: 50000,
+import axios from "axios"
+import { useEffect } from "react"
+export let budgetsByCategory: Record<string, number> = {
+  อุปกรณ์สำนักงาน: 0,
+  เครื่องเขียน: 0,
+  อุปกรณ์จัดเก็บ: 0,
+  อุปกรณ์คอมพิวเตอร์: 0,
 }
 
 type CartItem = {
@@ -30,6 +30,7 @@ type CartContextType = {
   cartTotalByCategory: Record<string, number>
   getItemQuantityInCart: (itemId: number) => number
   clearCart: () => void
+  fetchBudgetsByCategory: () => Promise<Record<string, number>>
 }
 
 const CartContext = createContext<CartContextType | undefined>(undefined)
@@ -121,6 +122,29 @@ export function CartProvider({ children }: { children: ReactNode }) {
     setCart([])
   }
 
+  const fetchBudgetsByCategory = async () => {
+    const response = await axios.get("http://localhost:8080/api/v1/stock-sv/ex/stock/viewbudget")
+    const resdata = response.data
+    const partIdToCategory: Record<number, string> = {
+      1: "อุปกรณ์สำนักงาน",
+      2: "เครื่องเขียน",
+      3: "อุปกรณ์จัดเก็บ",
+      4: "อุปกรณ์คอมพิวเตอร์",
+    }
+    
+    Object.keys(budgetsByCategory).forEach((key) => {
+      budgetsByCategory[key] = 0
+    })
+
+    resdata.forEach((item: any) => {
+      const category = partIdToCategory[item.partId]
+      if (category) {
+        budgetsByCategory[category] = item.allRemainingBalance ?? 0
+      }
+    })
+    return budgetsByCategory
+  }
+  fetchBudgetsByCategory()
   return (
     <CartContext.Provider
       value={{
@@ -131,6 +155,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
         cartTotalByCategory,
         getItemQuantityInCart,
         clearCart,
+        fetchBudgetsByCategory
       }}
     >
       {children}
