@@ -38,13 +38,25 @@ export default function Home() {
       });
   }, []);
 
+  // State for budgets fetched from API
+  const [maxbudgets, setmaxBudgets] = useState({});
+
+  useEffect(() => {
+    fetch("http://localhost:8080/api/v1/stock-sv/ex/stock/viewbudget")
+      .then((res) => res.json())
+      .then((data) => setmaxBudgets(data))
+      .catch((err) => {
+        console.log(err);
+        setmaxBudgets({});
+      });
+  }, []);
+
   // State for inventory items
   const [items, setItems] = useState([]);
-  
 
   // Use cart context
   const {
-    cart, 
+    cart,
     addToCart,
     updateQuantity,
     cartTotalByCategory,
@@ -82,11 +94,11 @@ export default function Home() {
                 <ShoppingCart className="h-5 w-5" />
               </Button>
             </Link>
-            <Link href="/withdrawals">
+            {/* <Link href="/withdrawals">
               <Button variant="outline" size="icon" className="relative">
                 <List className="h-5 w-5" />
               </Button>
-            </Link>
+            </Link> */}
           </div>
         </div>
       </header>
@@ -132,8 +144,13 @@ export default function Home() {
                     ).toLocaleString()}
                   </div>
                   <div className="flex justify-between text-xs text-muted-foreground mt-1">
-                    <span >
-                      งบประมาณ: ฿{budgetsByCategory[category].toLocaleString()}
+                    <span>
+                      เบิกได้{" "}
+                      {Object.values(maxbudgets)
+                        .filter((b: any) => b.partName === category)
+                        .map((b: any) => b.maximumPerPaid)
+                        .toLocaleString()}{" "}
+                      ต่อครั้ง
                     </span>
                     <span>
                       ในตะกร้า: ฿
@@ -183,7 +200,9 @@ export default function Home() {
                             <CardTitle>{item.name}</CardTitle>
                             <Badge
                               variant={
-                                item.currentStock > 0 ? "default" : "destructive"
+                                item.currentStock > 0
+                                  ? "default"
+                                  : "destructive"
                               }
                             >
                               {item.currentStock > 0 ? "มีสินค้า" : "หมด"}
@@ -226,7 +245,10 @@ export default function Home() {
                                   size="icon"
                                   className="h-8 w-8"
                                   onClick={() =>
-                                    updateQuantity(item.productId, itemInCartQty - 1)
+                                    updateQuantity(
+                                      item.productId,
+                                      itemInCartQty - 1
+                                    )
                                   }
                                 >
                                   <Minus className="h-4 w-4" />
@@ -239,12 +261,21 @@ export default function Home() {
                                   size="icon"
                                   className="h-8 w-8"
                                   onClick={() =>
-                                    updateQuantity(item.productId, itemInCartQty + 1)
+                                    updateQuantity(
+                                      item.productId,
+                                      itemInCartQty + 1
+                                    )
                                   }
                                   disabled={
                                     (cartTotalByCategory[item.category] || 0) +
                                       item.holdingCostPerUnit >
-                                    budgetsByCategory[item.category]
+                                    (budgetsByCategory[item.category] &&
+                                      maxbudgets
+                                        .filter(
+                                          (b: any) =>
+                                            b.partName === item.category
+                                        )
+                                        .map((b: any) => b.maximumPerPaid)[0])
                                   }
                                 >
                                   <Plus className="h-4 w-4" />
@@ -258,7 +289,12 @@ export default function Home() {
                                 disabled={
                                   (cartTotalByCategory[item.category] || 0) +
                                     item.holdingCostPerUnit >
-                                  budgetsByCategory[item.category]
+                                  (budgetsByCategory[item.category] &&
+                                    maxbudgets
+                                      .filter(
+                                        (b: any) => b.partName === item.category
+                                      )
+                                      .map((b: any) => b.maximumPerPaid)[0])
                                 }
                               >
                                 <PlusCircle className="h-4 w-4 mr-1" /> จัดซื้อ
@@ -278,7 +314,9 @@ export default function Home() {
                     {items
                       .filter((item) => item.category === category)
                       .map((item) => {
-                        const itemInCartQty = getItemQuantityInCart(item.productId);
+                        const itemInCartQty = getItemQuantityInCart(
+                          item.productId
+                        );
                         const categoryColorClass = getCategoryColorClass(
                           item.category
                         );
@@ -337,7 +375,8 @@ export default function Home() {
                             </CardContent>
                             <CardFooter className="flex justify-between border-t bg-muted/50 px-4 py-2">
                               <div className="text-sm font-medium">
-                                ราคา: ฿{item.holdingCostPerUnit.toLocaleString()}
+                                ราคา: ฿
+                                {item.holdingCostPerUnit.toLocaleString()}
                               </div>
                               <div className="flex items-center gap-2">
                                 {itemInCartQty > 0 ? (
@@ -372,7 +411,15 @@ export default function Home() {
                                         (cartTotalByCategory[item.category] ||
                                           0) +
                                           item.holdingCostPerUnit >
-                                        budgetsByCategory[item.category]
+                                        (budgetsByCategory[item.category] &&
+                                          maxbudgets
+                                            .filter(
+                                              (b: any) =>
+                                                b.partName === item.category
+                                            )
+                                            .map(
+                                              (b: any) => b.maximumPerPaid
+                                            )[0])
                                       }
                                     >
                                       <Plus className="h-4 w-4" />
@@ -387,7 +434,13 @@ export default function Home() {
                                       (cartTotalByCategory[item.category] ||
                                         0) +
                                         item.holdingCostPerUnit >
-                                      budgetsByCategory[item.category]
+                                      (budgetsByCategory[item.category] &&
+                                        maxbudgets
+                                          .filter(
+                                            (b: any) =>
+                                              b.partName === item.category
+                                          )
+                                          .map((b: any) => b.maximumPerPaid)[0])
                                     }
                                   >
                                     <PlusCircle className="h-4 w-4 mr-1" />{" "}

@@ -248,40 +248,11 @@ export default function CartPage() {
                             </TableCell>
                             <TableCell>
                               <div className="flex items-center gap-2">
-                                <Button
-                                  variant="outline"
-                                  size="icon"
-                                  className="h-8 w-8"
-                                  onClick={() =>
-                                    updateQuantity(
-                                      item.productId,
-                                      item.currentStock - 1
-                                    )
-                                  }
-                                >
-                                  <Minus className="h-4 w-4" />
-                                </Button>
+                               
                                 <span className="w-12 text-center">
                                   {item.currentStock}
                                 </span>
-                                <Button
-                                  variant="outline"
-                                  size="icon"
-                                  className="h-8 w-8"
-                                  onClick={() =>
-                                    updateQuantity(
-                                      item.productId,
-                                      item.currentStock + 1
-                                    )
-                                  }
-                                  disabled={
-                                    (cartTotalByCategory[item.category] || 0) +
-                                      item.holdingCostPerUnit >
-                                    budgetsByCategory[item.category]
-                                  }
-                                >
-                                  <Plus className="h-4 w-4" />
-                                </Button>
+                                
                               </div>
                             </TableCell>
                             <TableCell>
@@ -372,7 +343,7 @@ export default function CartPage() {
                       disabled={cart.length === 0}
                     >
                       <FileText className="mr-2 h-4 w-4" />
-                      สร้างใบขอเบิกเงิน
+                      บันทึกข้อมูลการขอซื้อสิ่งของ
                     </Button>
                   </CardContent>
                 </Card>
@@ -427,9 +398,9 @@ export default function CartPage() {
       <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
         <DialogContent className="max-w-md">
           <DialogHeader>
-            <DialogTitle>สร้างใบขอเบิกเงิน</DialogTitle>
+            <DialogTitle>บันทึกข้อมูลเบิกซื้อสิ่งของ</DialogTitle>
             <DialogDescription>
-              กรุณากรอกข้อมูลเพื่อสร้างใบขอเบิกเงิน
+              กรุณากรอกข้อมูลเพื่อสร้างใบข้อมูลเบิกซื้อสิ่งของ
             </DialogDescription>
           </DialogHeader>
           <div className="grid gap-4 py-4">
