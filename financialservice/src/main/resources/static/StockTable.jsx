@@ -56,7 +56,7 @@ const StockTable = () => {
             <th>หมวดหมู่</th>
         
 
-        {stockTableList.sort((a,b)=>a.productId-b.productId).map(item=><tr>
+        {stockTableList.sort((a,b)=>(a.category.localeCompare(b.category) || b.holdingCostPerUnit-a.holdingCostPerUnit)).map(item=><tr>
             <td>{item.name}</td>
             <td>{item.holdingCostPerUnit}</td>
             <td>{item.category}</td>
