@@ -42,7 +42,7 @@ const StockTable = () => {
 
    return <>
    <div className="header">
-            <a href="./stock.html" style={{marginRight:"1em"}}>หน้าเบิกสินค้า</a>
+            <a href="./stock.html" style={{marginRight:"1em"}}>หน้าเบิกพัสดุ</a>
             
             <a href="./index.html">กลับหน้าหลัก</a>
         </div>

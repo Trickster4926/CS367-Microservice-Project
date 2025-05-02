@@ -124,7 +124,7 @@ public class DomController {
 
         try {
             String response = restTemplate.postForObject(URL, request, String.class);
-            return ResponseEntity.ok(String.format("request %s succeeded.", response));
+            return ResponseEntity.ok(response);
         } 
         catch(HttpClientErrorException.NotFound e){
             return ResponseEntity.status(404)

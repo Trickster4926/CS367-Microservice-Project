@@ -46,8 +46,8 @@ const Stock = () => {
 
     return <>
         <div className="header">
-            <a href="./stockTable.html" style={{marginRight:"1em"}}>ตรวจสอบต้นทุน</a>
-            
+            <a href="./stockTable.html" style={{ marginRight: "1em" }}>ตรวจสอบต้นทุน</a>
+
             <a href="./index.html">กลับหน้าหลัก</a>
         </div>
         <h1 style={{ color: 'white', margin: "15px" }}>บริการระบบคงคลัง(Stock)</h1>
@@ -95,11 +95,11 @@ const Card = ({ item }) => {
                 else if (response.status == 404) {
                     window.alert(bodyText);
                 }
-                else{
+                else {
                     throw new Error("Internal Server Error");
                 }
             })
-           
+
             .catch(err => {
                 window.alert("Fetch failed Request not sent Please try again " + err);
 
@@ -115,13 +115,13 @@ const Card = ({ item }) => {
                 <h3>คงเหลือ {item.quantity}</h3>
                 {
                     item.quantity > 0 ? <div className="amount-container">
-                    <button className="add-sub-button" onClick={handleMinusClick}> - </button>
-                    <div className="amount">{amount}</div>
-                    <button className="add-sub-button" onClick={handlePlusClick}> + </button>
-                    <button className="departments-button" onClick={() => { handleRequest(item) }}>ขอเบิกพัสดุ</button>
-                </div> : <div style={{display:"flex" , alignItems : "center"}}>{"Out of Stock"}</div> 
+                        <button className="add-sub-button" onClick={handleMinusClick}> - </button>
+                        <div className="amount">{amount}</div>
+                        <button className="add-sub-button" onClick={handlePlusClick}> + </button>
+                        <button className="departments-button" onClick={() => { handleRequest(item) }}>ขอเบิกพัสดุ</button>
+                    </div> : <div style={{ display: "flex", alignItems: "center" }}>{"Out of Stock"}</div>
                 }
-                
+
 
             </div>
 
