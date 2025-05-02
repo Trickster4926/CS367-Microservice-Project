@@ -32,11 +32,7 @@ const Stock = () => {
         const loadData = async () => fetch(backEndHttp + '/dom/stock/all')
             .then(response => response.json())
             .then(data => {
-                setStockList(prev => [...prev, {
-                    "productId": -1,
-                    "name": "ทดลองการส่งผิดพลาด",
-                    "quantity": "35"
-                }, ...data]);
+                setStockList(prev => [...prev, ...data]);
                 setLoading(false);
             })
             .catch(err => {
