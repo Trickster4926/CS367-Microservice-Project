@@ -99,6 +99,9 @@ const Card = ({ item }) => {
                 else if (response.status == 404) {
                     window.alert(bodyText);
                 }
+                else{
+                    throw new Error("Internal Server Error");
+                }
             })
            
             .catch(err => {
@@ -114,12 +117,15 @@ const Card = ({ item }) => {
             </div>
             <div className="bottom-stock-card">
                 <h3>คงเหลือ {item.quantity}</h3>
-                <div className="amount-container">
+                {
+                    item.quantity > 0 ? <div className="amount-container">
                     <button className="add-sub-button" onClick={handleMinusClick}> - </button>
                     <div className="amount">{amount}</div>
                     <button className="add-sub-button" onClick={handlePlusClick}> + </button>
                     <button className="departments-button" onClick={() => { handleRequest(item) }}>ขอเบิกสินค้า</button>
-                </div>
+                </div> : <div style={{display:"flex" , alignItems : "center"}}>{"Out of Stock"}</div> 
+                }
+                
 
             </div>
 
