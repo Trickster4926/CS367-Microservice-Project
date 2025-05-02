@@ -118,7 +118,7 @@ const Card = ({ item }) => {
                     <button className="add-sub-button" onClick={handleMinusClick}> - </button>
                     <div className="amount">{amount}</div>
                     <button className="add-sub-button" onClick={handlePlusClick}> + </button>
-                    <button className="departments-button" onClick={() => { handleRequest(item) }}>ขอเบิกสินค้า</button>
+                    <button className="departments-button" onClick={() => { handleRequest(item) }}>ขอเบิกพัสดุ</button>
                 </div> : <div style={{display:"flex" , alignItems : "center"}}>{"Out of Stock"}</div> 
                 }
                 
