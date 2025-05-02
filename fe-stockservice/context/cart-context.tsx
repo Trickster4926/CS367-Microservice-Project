@@ -10,7 +10,9 @@ export let budgetsByCategory: Record<string, number> = {
   อุปกรณ์คอมพิวเตอร์: 0,
 }
 
+
 type CartItem = {
+  productId: number
   currentStock: number
   name: string
   sku: string
@@ -143,8 +145,11 @@ export function CartProvider({ children }: { children: ReactNode }) {
       }
     })
     return budgetsByCategory
+
+    
   }
   fetchBudgetsByCategory()
+
   return (
     <CartContext.Provider
       value={{

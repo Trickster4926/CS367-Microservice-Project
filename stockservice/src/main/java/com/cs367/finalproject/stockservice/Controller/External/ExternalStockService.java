@@ -54,18 +54,20 @@ public class ExternalStockService {
         for (int i = 1; i <= 4; i++) {
             FNStockReqPay fnStockReqPay = new FNStockReqPay();
             // Populate fnStockReqPay fields as needed
+            //If not have category, set payRequest to 0
             if (!itemsRequestModel.getCategoryTotals().containsKey(categories[i])) {
                 fnStockReqPay.setId(i);
                 fnStockReqPay.setPayRequest(0);
                 continue;
             }
+            //If have category, set payRequest to the value of category
             fnStockReqPay.setId(i);
             fnStockReqPay.setPayRequest(itemsRequestModel.getCategoryTotals().get(categories[i]));
             fnStockReqPayList.add(fnStockReqPay);
         }
 
         HttpEntity<List<FNStockReqPay>> request = new HttpEntity<>(fnStockReqPayList);
-
+        // Step 2.2 Send the request to FN-SV (POST) 
         ResponseEntity<String> responseEntity = restTemplate.postForEntity(URL, request, String.class);
         if (responseEntity.getStatusCode().value() != 200) {
             return "Failed to process order ";
