@@ -51,14 +51,12 @@ const StockTable = () => {
    <h1>ตารางราคาต้นทุนสินค้า</h1>
     <table border={"2px"}>
         
-            <th>ID สินค้า</th>
             <th>ชื่อสินค้า</th>
             <th>ราคาต้นทุน (บาท)</th>
             <th>หมวดหมู่</th>
         
 
         {stockTableList.sort((a,b)=>a.productId-b.productId).map(item=><tr>
-            <td>{item.productId}</td>
             <td>{item.name}</td>
             <td>{item.holdingCostPerUnit}</td>
             <td>{item.category}</td>

@@ -33,7 +33,7 @@ const Stock = () => {
             .then(response => response.json())
             .then(data => {
                 setStockList(prev => [...prev, {
-                    "productId": 1,
+                    "productId": -1,
                     "name": "ทดลองการส่งผิดพลาด",
                     "quantity": "35"
                 }, ...data]);
@@ -93,7 +93,7 @@ const Card = ({ item }) => {
             .then(async response => {
                 const bodyText = await response.text();
                 if (response.ok) {
-                    window.alert("Request Success");
+                    window.alert(bodyText);
                     location.reload(true);
                 }
                 else if (response.status == 404) {
